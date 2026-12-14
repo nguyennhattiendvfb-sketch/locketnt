@@ -1942,7 +1942,7 @@
 
     // Gửi dữ liệu đơn hàng về Google Sheet
     function sendOrderToGoogleSheet(payload) {
-      showToast('⏳ Đang lưu yêu cầu vào Google Sheet...');
+      showToast('⏳ Yêu cầu Đang Được Xử Lý...');
       if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.includes('DAN_LINK_')) {
         console.warn('Chưa gắn URL Google Apps Script. Dữ liệu đơn:', payload);
         showToast('✅ Đã ghi nhận đơn: ' + payload.itemName);
