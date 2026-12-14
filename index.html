@@ -133,6 +133,22 @@
       box-shadow: 2px 2px 0 var(--border-ink);
     }
 
+    #navStudioBtn {
+      background: #f3e2cc;
+      border-color: var(--border-ink);
+    }
+
+    .nav-links a[href="#huong-dan"] {
+      background: #dcebd8;
+      border-color: var(--border-ink);
+    }
+
+    #navStudioBtn:hover,
+    .nav-links a[href="#huong-dan"]:hover {
+      box-shadow: 2px 2px 0 var(--border-ink);
+      transform: translateY(-1px);
+    }
+
     .btn-cta-nav {
       background: var(--red-primary);
       color: #fff;
@@ -314,7 +330,7 @@
 
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 24px;
       text-align: left;
     }
@@ -350,7 +366,8 @@
     .ribbon-tag.green, .ribbon-tag.android-tag { background: #2f855a; color: #fff; }
 
     .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-    .card-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--gold-badge); border: 2px solid var(--border-ink); display: grid; place-items: center; font-size: 22px; color: var(--text-dark); }
+    .card-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--gold-badge); border: 2px solid var(--border-ink); display: grid; place-items: center; font-size: 22px; color: var(--text-dark); overflow: hidden; }
+    .card-icon img { width: 100%; height: 100%; object-fit: cover; }
     .price-box { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1.5px dashed rgba(0,0,0,0.18); }
     .plan-card.featured .price-box { border-bottom-color: rgba(255,255,255,0.25); }
     .price-main { font-size: 34px; font-weight: 900; }
@@ -373,6 +390,8 @@
     .gift-item { display: flex; align-items: center; justify-content: space-between; background: #fff; color: var(--text-dark); border: 1.5px solid var(--border-ink); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
     .plan-card.featured .gift-item { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.3); }
     .free-tag { background: #2f855a; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+    .gift-item-label { display: flex; align-items: center; gap: 8px; }
+    .gift-item-label img { width: 24px; height: 24px; object-fit: contain; border-radius: 5px; flex-shrink: 0; }
 
     .btn-upgrade {
       width: 100%;
@@ -1068,6 +1087,13 @@
     .member-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px; }
     .member-opt-btn { background: #fff; border: 2px solid var(--border-ink); box-shadow: 2.5px 2.5px 0 var(--border-ink); padding: 10px 6px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
     .member-opt-btn.active { background: #f3b52f; }
+    .discount-code-box { margin: 12px 0 14px; }
+    .discount-code-label { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; margin-bottom: 8px; }
+    .discount-code-label::before { content: ""; width: 9px; height: 9px; background: #f45b8a; border: 1px solid var(--border-ink); }
+    .discount-code-row { display: flex; gap: 8px; }
+    .discount-code-row .neo-input { min-width: 0; text-transform: uppercase; }
+    .discount-code-row .btn-neo-red { height: 44px; padding: 0 16px; }
+    .discount-code-status { min-height: 18px; margin-top: 5px; font-size: 11px; font-weight: 700; }
 
     .qr-card-frame { border: 2.5px solid var(--border-ink); box-shadow: 5px 5px 0 var(--border-ink); background: #fffdf9; padding: 16px; text-align: center; margin-bottom: 16px; }
     .qr-img-box { width: 200px; height: 200px; margin: 8px auto; border: 2px solid #cbd5e1; padding: 6px; background: #fff; }
@@ -1136,11 +1162,28 @@
     @media (max-width: 640px) {
       body { background-size: 22px 22px; }
       .top-banner { gap: 7px; padding: 8px 10px; font-size: 11px; }
-      .navbar { justify-content: center; padding: 10px 12px; gap: 8px; }
-      .brand { font-size: 17px; }
-      .nav-links { width: 100%; justify-content: center; gap: 4px; }
-      .nav-links button, .nav-links a { padding: 7px 8px; font-size: 12px; }
-      .btn-cta-nav { padding: 7px 14px; font-size: 12px; }
+      .navbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: 10px 12px;
+        gap: 8px 10px;
+      }
+      .brand { grid-column: 1; font-size: 17px; }
+      .btn-cta-nav { grid-column: 2; padding: 7px 14px; font-size: 12px; }
+      .nav-links {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, .85fr);
+        width: 100%;
+        gap: 5px;
+      }
+      .nav-links button, .nav-links a {
+        min-width: 0;
+        padding: 7px 5px;
+        font-size: 10px;
+        line-height: 1.25;
+        text-align: center;
+      }
       .lights-garland { height: 22px; }
 
       .hero { margin: 18px auto 34px; padding: 0 16px; gap: 22px; }
@@ -1203,6 +1246,8 @@
       #stepLookup > div[style*="display:flex"] .btn-neo-red { height: 42px; }
       .member-options { grid-template-columns: 1fr; }
       .member-opt-btn { padding: 8px; }
+      .discount-code-row { gap: 7px; }
+      .discount-code-row .btn-neo-red { padding: 0 12px; }
       .qr-img-box { width: min(200px, 65vw); height: min(200px, 65vw); }
       .bank-info-row { gap: 8px; flex-wrap: wrap; font-size: 12px; }
       .contact-admin-btns { grid-template-columns: 1fr; }
@@ -1210,7 +1255,7 @@
     }
 
     @media (max-width: 380px) {
-      .nav-links button, .nav-links a { padding: 6px 5px; font-size: 11px; }
+      .nav-links button, .nav-links a { padding: 6px 3px; font-size: 9px; }
       .studio-tab-card strong { font-size: 10px; }
       .direct-frames-grid { gap: 7px; }
       .direct-frame-card { padding: 5px; }
@@ -1227,6 +1272,87 @@
 <body>
 
   <div class="toast-notice" id="toastNotice">✅ Đã gửi yêu cầu về Google Sheet thành công!</div>
+
+  <div class="modal-backdrop" id="studioContactModal" onclick="closeStudioContactModal(event)">
+    <div class="neo-dialog" role="dialog" aria-modal="true" aria-labelledby="studioContactTitle">
+      <div class="dialog-top-row">
+        <span class="dialog-kicker">THÔNG TIN LIÊN HỆ</span>
+        <button type="button" class="dialog-close" onclick="closeStudioContactModal()" aria-label="Đóng">✕</button>
+      </div>
+      <h2 id="studioContactTitle" style="font-size:22px; font-weight:900; margin-bottom:8px;">Để lại thông tin liên lạc</h2>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">Nhập số điện thoại hoặc tài khoản Zalo, Telegram, TikTok, Facebook… để Admin liên hệ xử lý yêu cầu.</p>
+      <label for="studioContactInput" style="display:block; font-size:13px; font-weight:800; margin-bottom:6px;">Số điện thoại / tài khoản liên hệ</label>
+      <input type="text" id="studioContactInput" class="neo-input" placeholder="Ví dụ: 09xxxxxxxx hoặc @ten_tai_khoan" autocomplete="tel" />
+      <button type="button" class="btn-full-red" style="margin-top:14px;" onclick="confirmStudioContactAndSubmit()">Tiếp tục gửi đơn</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="studioOrderStatusModal">
+    <div class="neo-dialog studio-order-status" role="dialog" aria-modal="true" aria-labelledby="studioOrderStatusTitle">
+      <div class="order-status-icon loading" id="studioOrderStatusIcon" aria-hidden="true"><span class="order-status-spinner"></span></div>
+      <h2 id="studioOrderStatusTitle" aria-live="polite">Đang kiểm tra và gửi yêu cầu...</h2>
+      <p id="studioOrderStatusMessage">Vui lòng chờ trong khi hệ thống kiểm tra tài khoản và lưu đơn hàng.</p>
+      <button type="button" class="btn-full-red" id="studioOrderBackButton" style="display:none; margin-top:18px;" onclick="closeStudioOrderStatus()">Quay lại</button>
+    </div>
+  </div>
+
+  <style>
+    .studio-order-status { max-width: 420px; text-align: center; }
+    .order-status-icon {
+      width: 88px;
+      height: 88px;
+      margin: 4px auto 18px;
+      border: 3px solid var(--border-ink);
+      background: #fff;
+      box-shadow: 4px 4px 0 var(--border-ink);
+      display: grid;
+      place-items: center;
+      font-size: 48px;
+      font-weight: 900;
+    }
+    .order-status-icon.success { color: #166534; background: #dcfce7; }
+    .order-status-icon.failure { color: #b42318; background: #fee2e2; }
+    .order-status-spinner {
+      width: 46px;
+      height: 46px;
+      border: 6px solid #eadbc3;
+      border-top-color: var(--red-primary);
+      border-radius: 50%;
+      animation: orderStatusSpin 0.8s linear infinite;
+    }
+    @keyframes orderStatusSpin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .order-status-spinner { animation-duration: 2s; }
+    }
+  </style>
+
+  <script>
+    // Status modal for studio orders: spinner remains visible until Sheet checks finish.
+    function showStudioOrderLoading() {
+      const icon = document.getElementById('studioOrderStatusIcon');
+      icon.className = 'order-status-icon loading';
+      icon.innerHTML = '<span class="order-status-spinner"></span>';
+      document.getElementById('studioOrderStatusTitle').textContent = 'Đang kiểm tra và gửi yêu cầu...';
+      document.getElementById('studioOrderStatusMessage').textContent = 'Vui lòng chờ trong khi hệ thống kiểm tra tài khoản và lưu đơn hàng.';
+      document.getElementById('studioOrderBackButton').style.display = 'none';
+      document.getElementById('studioOrderStatusModal').classList.add('open');
+    }
+
+    function showStudioOrderResult(success) {
+      const icon = document.getElementById('studioOrderStatusIcon');
+      icon.className = 'order-status-icon ' + (success ? 'success' : 'failure');
+      icon.textContent = success ? '✓' : '✕';
+      document.getElementById('studioOrderStatusTitle').textContent = success ? 'Gửi yêu cầu thành công!' : 'Gửi yêu cầu chưa thành công';
+      document.getElementById('studioOrderStatusMessage').textContent = success
+        ? 'Tài khoản đã có trong dữ liệu. Yêu cầu tạo khung đã được gửi.'
+        : 'Không tìm thấy tài khoản trong dữ liệu hoặc không thể gửi đơn. Vui lòng kiểm tra lại username và thử lại.';
+      document.getElementById('studioOrderBackButton').style.display = 'block';
+    }
+
+    function closeStudioOrderStatus() {
+      document.getElementById('studioOrderStatusModal').classList.remove('open');
+    }
+  </script>
 
   <!-- Top Banner -->
   <div class="top-banner">
@@ -1301,11 +1427,11 @@
 
       <div class="pricing-grid" id="pricingGrid">
         <!-- Gói Android -->
-        <div class="plan-card" data-platform="android">
-          <span class="ribbon-tag android-tag">🤖 Android · Giảm 50%</span>
+        <div class="plan-card featured" data-platform="android">
+          <span class="ribbon-tag">🤖 Android · Phổ biến nhất</span>
           <div>
             <div class="card-header">
-              <div class="card-icon">🤖</div>
+              <div class="card-icon" aria-label="Locket Gold"><img src="https://tse2.mm.bing.net/th/id/OIP.Z0I2AzsU0wyGh0_NcM8tdgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Locket Gold" /></div>
               <div><h3>Gói Android</h3><p>Dành cho thiết bị Android</p></div>
             </div>
             <div class="price-box">
@@ -1325,13 +1451,34 @@
             </ul>
             <div class="gift-section">
               <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+4 App</span></div>
-              <div class="gift-item"><span>🎵 Tặng Spotify Premium</span><span class="free-tag">FREE</span></div>
-              <div class="gift-item"><span>▶️ Tặng YouTube Premium</span><span class="free-tag">FREE</span></div>
-              <div class="gift-item"><span>☁️ Tặng SoundCloud Go+</span><span class="free-tag">FREE</span></div>
-              <div class="gift-item"><span>✨ Tặng Wink VIP</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><img src="https://play-lh.googleusercontent.com/7ynvVIRdhJNAngCg_GI7i8TtH8BqkJYmffeUHsG-mJOdzt1XLvGmbsKuc5Q1SInBjDKN" alt="Spotify" />Tặng Spotify Premium</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><img src="https://downloadr2.apkmirror.com/wp-content/uploads/2023/10/33/653ae33ec9106_com.google.android.youtube.tv.png" alt="YouTube" />Tặng YouTube Premium</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><img src="https://tse2.mm.bing.net/th/id/OIP.UTzyqzaAjrGQWXu5ff0CPwHaDz?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="SoundCloud" />Tặng SoundCloud Go+</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><img src="https://cdn-media.sforum.vn/storage/app/media/wp-content/uploads/2023/10/tai-wink-ung-dung-chinh-sua-anh-video-thumb.jpg" alt="Wink" />Tặng Wink VIP</span><span class="free-tag">FREE</span></div>
             </div>
           </div>
           <button class="btn-upgrade" onclick="openModalFlow('Gói Android', 15000, '15.000đ', 'android')">Nâng cấp ngay</button>
+        </div>
+
+        <!-- Gói iOS miễn phí 24 giờ -->
+        <div class="plan-card" data-platform="ios">
+          <span class="ribbon-tag green">🍎 iOS · Dùng thử miễn phí</span>
+          <div>
+            <div class="card-header">
+              <div class="card-icon" aria-label="Locket Gold"><img src="https://tse2.mm.bing.net/th/id/OIP.Z0I2AzsU0wyGh0_NcM8tdgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Locket Gold" /></div>
+              <div><h3>Miễn phí 24h (iOS)</h3><p>Dùng thử Locket Gold trong 24 giờ</p></div>
+            </div>
+            <div class="price-box">
+              <div class="price-main">0đ</div>
+              <div class="price-sub"><span>Không mất phí · Thời hạn 24 giờ</span></div>
+            </div>
+            <ul class="feature-list">
+              <li><span class="check-box">✓</span><span>Dùng thử Locket Gold trên iOS</span></li>
+              <li><span class="check-box">✓</span><span>Trải nghiệm tính năng Gold trong 24 giờ</span></li>
+              <li><span class="check-box">✓</span><span>Gửi yêu cầu đăng ký miễn phí</span></li>
+            </ul>
+          </div>
+          <button class="btn-upgrade" onclick="openModalFlow('Miễn phí 24h (iOS)', 0, 'Miễn phí', 'ios')">Đăng ký miễn phí</button>
         </div>
 
         <!-- Gói iOS 1 Năm -->
@@ -1339,14 +1486,14 @@
           <span class="ribbon-tag">🍎 iOS · Phổ biến nhất</span>
           <div>
             <div class="card-header">
-              <div class="card-icon">🎅</div>
+              <div class="card-icon" aria-label="Locket Gold"><img src="https://tse2.mm.bing.net/th/id/OIP.Z0I2AzsU0wyGh0_NcM8tdgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Locket Gold" /></div>
               <div><h3>1 Năm (iOS)</h3><p>Thời hạn 365 ngày</p></div>
             </div>
             <div class="price-box">
-              <div class="price-main">40.000đ</div>
+              <div class="price-main">39.000đ</div>
               <div class="price-sub">
                 <span class="old-price">80.000đ</span>
-                <span class="discount-pill">-50%</span>
+                <span class="discount-pill">-51%</span>
                 <span>≈ 3.300đ/tháng</span>
               </div>
             </div>
@@ -1359,13 +1506,13 @@
             </ul>
             <div class="gift-section">
               <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+4 App</span></div>
-              <div class="gift-item"><span>🎵 Tặng Spotify Premium</span><span class="free-tag">FREE</span></div>
-              <div class="gift-item"><span>▶️ Tặng YouTube Premium</span><span class="free-tag">FREE</span></div>
-              <div class="gift-item"><span>☁️ Tặng SoundCloud Go+</span><span class="free-tag">FREE</span></div>
-              <div class="gift-item"><span>✨ Tặng Wink VIP</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><img src="https://play-lh.googleusercontent.com/7ynvVIRdhJNAngCg_GI7i8TtH8BqkJYmffeUHsG-mJOdzt1XLvGmbsKuc5Q1SInBjDKN" alt="Spotify" />Tặng Spotify Premium</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><img src="https://downloadr2.apkmirror.com/wp-content/uploads/2023/10/33/653ae33ec9106_com.google.android.youtube.tv.png" alt="YouTube" />Tặng YouTube Premium</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><img src="https://tse2.mm.bing.net/th/id/OIP.UTzyqzaAjrGQWXu5ff0CPwHaDz?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="SoundCloud" />Tặng SoundCloud Go+</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><img src="https://cdn-media.sforum.vn/storage/app/media/wp-content/uploads/2023/10/tai-wink-ung-dung-chinh-sua-anh-video-thumb.jpg" alt="Wink" />Tặng Wink VIP</span><span class="free-tag">FREE</span></div>
             </div>
           </div>
-          <button class="btn-upgrade" onclick="openModalFlow('1 Năm (iOS)', 40000, '40.000đ', 'ios')">Nâng cấp ngay</button>
+          <button class="btn-upgrade" onclick="openModalFlow('1 Năm (iOS)', 39000, '39.000đ', 'ios')">Nâng cấp ngay</button>
         </div>
 
         <!-- Gói iOS Vĩnh viễn -->
@@ -1373,14 +1520,14 @@
           <span class="ribbon-tag green">🍎 iOS · Tiết kiệm nhất</span>
           <div>
             <div class="card-header">
-              <div class="card-icon">👑</div>
+              <div class="card-icon" aria-label="Locket Gold"><img src="https://tse2.mm.bing.net/th/id/OIP.Z0I2AzsU0wyGh0_NcM8tdgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Locket Gold" /></div>
               <div><h3>Vĩnh viễn (iOS)</h3><p>Dùng trọn đời</p></div>
             </div>
             <div class="price-box">
-              <div class="price-main">69.000đ</div>
+              <div class="price-main">79.000đ</div>
               <div class="price-sub">
                 <span class="old-price">150.000đ</span>
-                <span class="discount-pill">-50%</span>
+                <span class="discount-pill">-48%</span>
                 <span>Trả 1 lần, dùng mãi</span>
               </div>
             </div>
@@ -1393,19 +1540,20 @@
             </ul>
             <div class="gift-section">
               <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+4 App</span></div>
-              <div class="gift-item"><span>🎵 Tặng Spotify Premium</span><span class="free-tag">FREE</span></div>
-              <div class="gift-item"><span>▶️ Tặng YouTube Premium</span><span class="free-tag">FREE</span></div>
-              <div class="gift-item"><span>☁️ Tặng SoundCloud Go+</span><span class="free-tag">FREE</span></div>
-              <div class="gift-item"><span>✨ Tặng Wink VIP</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><img src="https://play-lh.googleusercontent.com/7ynvVIRdhJNAngCg_GI7i8TtH8BqkJYmffeUHsG-mJOdzt1XLvGmbsKuc5Q1SInBjDKN" alt="Spotify" />Tặng Spotify Premium</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><img src="https://downloadr2.apkmirror.com/wp-content/uploads/2023/10/33/653ae33ec9106_com.google.android.youtube.tv.png" alt="YouTube" />Tặng YouTube Premium</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><img src="https://tse2.mm.bing.net/th/id/OIP.UTzyqzaAjrGQWXu5ff0CPwHaDz?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="SoundCloud" />Tặng SoundCloud Go+</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><img src="https://cdn-media.sforum.vn/storage/app/media/wp-content/uploads/2023/10/tai-wink-ung-dung-chinh-sua-anh-video-thumb.jpg" alt="Wink" />Tặng Wink VIP</span><span class="free-tag">FREE</span></div>
             </div>
           </div>
-          <button class="btn-upgrade" onclick="openModalFlow('Vĩnh viễn (iOS)', 69000, '69.000đ', 'ios')">Nâng cấp ngay</button>
+          <button class="btn-upgrade" onclick="openModalFlow('Vĩnh viễn (iOS)', 79000, '79.000đ', 'ios')">Nâng cấp ngay</button>
         </div>
       </div>
 
       <div id="huong-dan" style="margin-top:30px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; font-size:13px; font-weight:700;">
         <span>Đã có Gold?</span>
-        <button class="btn-switch-acc" onclick="switchMainView('studio')">Mở kho Khung • Photobooth • Caption</button>
+        <button class="btn-switch-acc" onclick="switchMainView('studio')">Khung • Photobooth • Caption</button>
+        <button class="btn-switch-acc" onclick="switchMainView('guide')">Hướng dẫn</button>
       </div>
     </section>
   </main>
@@ -1674,6 +1822,15 @@
             </div>
           </div>
 
+          <div class="discount-code-box" id="discountCodeBox">
+            <label class="discount-code-label" for="discountCodeInput">Mã giảm giá (nếu có):</label>
+            <div class="discount-code-row">
+              <input type="text" id="discountCodeInput" class="neo-input" placeholder="NHẬP MÃ GIẢM GIÁ" autocomplete="off" />
+              <button type="button" class="btn-neo-red" onclick="applyDiscountCode()">Áp dụng</button>
+            </div>
+            <div class="discount-code-status" id="discountCodeStatus" aria-live="polite"></div>
+          </div>
+
           <button type="button" class="btn-full-red" onclick="goToPaymentStep()">Tiếp tục thanh toán</button>
         </div>
       </div>
@@ -1685,6 +1842,7 @@
           <strong style="font-size:20px; color:#6b4416;" id="step2PlanPrice">40.000đ</strong>
         </div>
 
+        <div id="paymentTransferDetails">
         <div class="qr-card-frame">
           <div style="font-weight:900; color:#1d5fd6;">💠 VietQR · Vietcombank</div>
           <div class="qr-img-box"><img id="vietqrImage" src="" alt="QR Vietcombank" /></div>
@@ -1699,6 +1857,7 @@
 
         <button type="button" class="btn-full-red" style="margin-top:10px;" onclick="showFixedOrderForm()">Đã Thanh Toán</button>
         <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:6px;">Nếu bạn đã chuyển khoản vui lòng nhấn vào đây</div>
+        </div>
 
         <div id="fixedFormBox" style="display:none; margin-top:14px; border:2px solid var(--border-ink); background:#fffdf9; padding:12px;">
           <div style="background:#fef3c7; border:1.5px solid var(--border-ink); padding:8px; font-size:12.5px; font-weight:800; text-align:center;">
@@ -1719,10 +1878,11 @@
     // =========================================================================
     // 1. CẤU HÌNH CỦA BẠN
     // =========================================================================
-    const GOOGLE_SHEET_WEBHOOK_URL = 'DAN_LINK_GOOGLE_APPS_SCRIPT_CUA_BAN_VAO_DAY';
+    // Dán URL Web App Apps Script nhận đơn Google Sheet vào giữa hai dấu nháy này.
+    const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwcv-pdth3AtTNYIt_h28LBMM6In1wl86ABuOsgJZzJrmcIgyiaedzDLEuXB0ss_zA/exec';
     // Dán URL Web App Apps Script kiểm tra username tại đây.
     // Web App cần trả JSON dạng {"exists": true} khi username có trong kho.
-    const SHEET_LOOKUP_URL = 'DAN_LINK_WEB_APP_KIEM_TRA_USERNAME_CUA_BAN_VAO_DAY';
+    const SHEET_LOOKUP_URL = 'https://script.google.com/macros/s/AKfycbz7lzZB0QtadqIl3Ui4R30PCPeie68nAuc1Mwf0BtnQSes3bmmgrJnh3yQxWF87s8A/exec';
     const BANK_ID = 'VCB';
     const ACCOUNT_NO = '9798588102';
     const ACCOUNT_NAME = 'NGUYEN NHAT TIEN';
@@ -1786,17 +1946,23 @@
       if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.includes('DAN_LINK_')) {
         console.warn('Chưa gắn URL Google Apps Script. Dữ liệu đơn:', payload);
         showToast('✅ Đã ghi nhận đơn: ' + payload.itemName);
-        return;
+        return Promise.resolve(true);
       }
 
-      fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+      return fetch(GOOGLE_SHEET_WEBHOOK_URL, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       })
-      .then(() => showToast('✅ Đã gửi đơn thành công! Admin sẽ tạo khung cho bạn.'))
-      .catch(() => showToast('⚠️ Lỗi kết nối mạng, vui lòng gửi kèm tin nhắn cho Admin.'));
+      .then(() => {
+        showToast('✅ Đã gửi yêu cầu. Hãy kiểm tra Google Sheet.');
+        return true;
+      })
+      .catch(() => {
+        showToast('⚠️ Lỗi kết nối mạng, vui lòng gửi kèm tin nhắn cho Admin.');
+        return false;
+      });
     }
 
     function showToast(msg) {
@@ -2102,34 +2268,79 @@
       return true;
     }
 
-    async function submitWidgetOrder() {
-      if (!ensureStudioUsername()) return;
-      if (!studioState.selectedWidget) { alert('Vui lòng nhấp chọn một khung trước.'); return; }
-      if (!(await isStudioUsernameInSheet())) return;
-      sendOrderToGoogleSheet({
-        orderType: 'Tạo Khung Widget',
-        username: `${studioState.rawInput} (@${studioState.username})`,
-        itemName: studioState.selectedWidget.name,
-        detail: studioState.selectedWidget.img || 'Ảnh tự tải lên',
-        styleInfo: 'Chọn trực tiếp từ ảnh mẫu',
-        extraInfo: 'Đã lên Gold',
-        memoOrNote: 'Tạo khung thủ công qua nguồn'
-      });
+    let pendingStudioOrderType = '';
+
+    function openStudioContactModal(orderType) {
+      pendingStudioOrderType = orderType;
+      const input = document.getElementById('studioContactInput');
+      input.value = '';
+      document.getElementById('studioContactModal').classList.add('open');
+      requestAnimationFrame(() => input.focus());
     }
 
-    async function submitPhotoboothOrder() {
+    function closeStudioContactModal(event) {
+      if (!event || event.target.id === 'studioContactModal' || event.target.classList.contains('dialog-close')) {
+        document.getElementById('studioContactModal').classList.remove('open');
+      }
+    }
+
+    async function confirmStudioContactAndSubmit() {
+      const contact = document.getElementById('studioContactInput').value.trim();
+      if (!contact) {
+        alert('Vui lòng nhập số điện thoại hoặc tài khoản liên lạc để tiếp tục.');
+        document.getElementById('studioContactInput').focus();
+        return;
+      }
+
+      const orderType = pendingStudioOrderType;
+      document.getElementById('studioContactModal').classList.remove('open');
+      pendingStudioOrderType = '';
+      showStudioOrderLoading();
+
+      if (!(await isStudioUsernameInSheet())) {
+        showStudioOrderResult(false);
+        return;
+      }
+
+      let payload;
+      if (orderType === 'widget') {
+        payload = {
+          orderType: 'Tạo Khung Widget',
+          username: `${studioState.rawInput} (@${studioState.username})`,
+          itemName: studioState.selectedWidget.name,
+          detail: studioState.selectedWidget.img || 'Ảnh tự tải lên',
+          styleInfo: 'Chọn trực tiếp từ ảnh mẫu',
+          extraInfo: 'Đã lên Gold',
+          contactInfo: contact,
+          memoOrNote: 'Tạo khung thủ công qua nguồn'
+        };
+      } else if (orderType === 'photobooth') {
+        payload = {
+          orderType: 'Tạo Khung Photobooth',
+          username: `${studioState.rawInput} (@${studioState.username})`,
+          itemName: studioState.selectedPb.name,
+          detail: studioState.selectedPb.img || 'Ảnh tự tải lên',
+          styleInfo: 'Chọn trực tiếp từ ảnh mẫu',
+          extraInfo: 'Đã lên Gold',
+          contactInfo: contact,
+          memoOrNote: 'Tạo khung thủ công qua nguồn'
+        };
+      }
+
+      const sent = payload ? await sendOrderToGoogleSheet(payload) : false;
+      showStudioOrderResult(sent);
+    }
+
+    function submitWidgetOrder() {
+      if (!ensureStudioUsername()) return;
+      if (!studioState.selectedWidget) { alert('Vui lòng nhấp chọn một khung trước.'); return; }
+      openStudioContactModal('widget');
+    }
+
+    function submitPhotoboothOrder() {
       if (!ensureStudioUsername()) return;
       if (!studioState.selectedPb) { alert('Vui lòng nhấp chọn một mẫu Photobooth trước.'); return; }
-      if (!(await isStudioUsernameInSheet())) return;
-      sendOrderToGoogleSheet({
-        orderType: 'Tạo Khung Photobooth',
-        username: `${studioState.rawInput} (@${studioState.username})`,
-        itemName: studioState.selectedPb.name,
-        detail: studioState.selectedPb.img || 'Ảnh tự tải lên',
-        styleInfo: 'Chọn trực tiếp từ ảnh mẫu',
-        extraInfo: 'Đã lên Gold',
-        memoOrNote: 'Tạo khung thủ công qua nguồn'
-      });
+      openStudioContactModal('photobooth');
     }
 
     function submitCaptionOrder() {
@@ -2169,12 +2380,21 @@
       });
     });
 
+    // Thêm mã ở đây; tên trong plans phải khớp chính xác tên gói.
+    const DISCOUNT_CODES = {
+      'NHATTIENDNS2402': { plans: ['Gói Android'], percent: 100 },
+      'NHATTIENIOS1410': { plans: ['1 Năm (iOS)'], percent: 10 },
+      'NHATTIENIOS12': { plans: ['Vĩnh viễn (iOS)'], percent: 12 }
+    };
     let payState = {
       rawLinkOrId: '',
       username: '',
       planName: 'Gói Android',
       amountNumber: 15000,
       amountText: '15.000đ',
+      baseAmountNumber: 15000,
+      discountCode: '',
+      discountAmountNumber: 0,
       platform: 'android',
       memberSinceText: 'Không áp dụng (Android)',
       memo: '',
@@ -2185,6 +2405,9 @@
       payState.planName = planName;
       payState.amountNumber = amountNumber;
       payState.amountText = amountText;
+      payState.baseAmountNumber = amountNumber;
+      payState.discountCode = '';
+      payState.discountAmountNumber = 0;
       payState.platform = platform;
       payState.memberSinceText = platform === 'ios' ? 'Cổ điển (2004)' : 'Không áp dụng (Android)';
 
@@ -2195,10 +2418,17 @@
 
       document.getElementById('stepLookup').style.display = 'block';
       document.getElementById('stepPayment').style.display = 'none';
+      document.getElementById('paymentTransferDetails').style.display = 'block';
       document.getElementById('idVerifiedSection').style.display = 'none';
       document.getElementById('fixedFormBox').style.display = 'none';
       document.getElementById('locketLinkInput').value = '';
-      document.getElementById('memberSinceBox').style.display = platform === 'ios' ? 'block' : 'none';
+      document.getElementById('memberSinceBox').style.display = platform === 'ios' && amountNumber > 0 ? 'block' : 'none';
+      document.getElementById('discountCodeBox').style.display = amountNumber > 0 ? 'block' : 'none';
+      document.getElementById('discountCodeInput').value = '';
+      document.getElementById('discountCodeStatus').textContent = '';
+      document.getElementById('discountCodeStatus').style.color = '';
+      
+      document.querySelector('#idVerifiedSection .btn-full-red').textContent = amountNumber === 0 ? 'Nhận miễn phí 24h' : 'Tiếp tục thanh toán';
       document.getElementById('flowModal').classList.add('open');
     }
 
@@ -2227,7 +2457,72 @@
       document.getElementById('customDateRow').style.display = btn.dataset.badge === 'Tự chọn ngày' ? 'block' : 'none';
     }
 
+    function applyDiscountCode() {
+      const input = document.getElementById('discountCodeInput');
+      const status = document.getElementById('discountCodeStatus');
+      const code = input.value.trim().toUpperCase();
+      payState.amountNumber = payState.baseAmountNumber;
+      payState.amountText = new Intl.NumberFormat('vi-VN').format(payState.baseAmountNumber) + 'đ';
+      payState.discountCode = '';
+      payState.discountAmountNumber = 0;
+
+      const offer = DISCOUNT_CODES[code];
+      if (!code || !offer || !offer.plans.includes(payState.planName)) {
+        status.textContent = 'Mã không hợp lệ hoặc không áp dụng cho gói này.';
+        status.style.color = '#b42318';
+        document.getElementById('step1PlanPrice').textContent = payState.amountText;
+        return;
+      }
+
+      let discount = 0;
+      if (Number.isFinite(offer.percent) && offer.percent > 0) {
+        discount = Math.round(payState.baseAmountNumber * offer.percent / 100);
+      } else if (Number.isFinite(offer.amount) && offer.amount > 0) {
+        discount = Math.round(offer.amount);
+      }
+      discount = Math.min(discount, payState.baseAmountNumber);
+      if (discount <= 0) {
+        status.textContent = 'Mã giảm giá chưa được cấu hình đúng.';
+        status.style.color = '#b42318';
+        document.getElementById('step1PlanPrice').textContent = payState.amountText;
+        return;
+      }
+
+      payState.discountCode = code;
+      payState.discountAmountNumber = discount;
+      payState.amountNumber = payState.baseAmountNumber - discount;
+      payState.amountText = new Intl.NumberFormat('vi-VN').format(payState.amountNumber) + 'đ';
+      document.getElementById('step1PlanPrice').textContent = payState.amountText;
+      status.textContent = `Đã áp dụng ${code} — giảm ${new Intl.NumberFormat('vi-VN').format(discount)}đ.`;
+      status.style.color = '#166534';
+    }
+
     function goToPaymentStep() {
+      if (payState.amountNumber === 0) {
+        const isDiscountedFree = payState.discountCode && payState.baseAmountNumber > 0;
+        if (isDiscountedFree) {
+          const code = 'LG' + Math.floor(100000 + Math.random() * 900000);
+          const slug = payState.username.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 10) || 'USER';
+          payState.memo = `LOCKET ${code} ${slug}`;
+          document.getElementById('stepLookup').style.display = 'none';
+          document.getElementById('stepPayment').style.display = 'block';
+          document.getElementById('paymentTransferDetails').style.display = 'none';
+          showFixedOrderForm();
+          return;
+        }
+
+        sendOrderToGoogleSheet({
+          orderType: 'Đăng ký Locket Gold miễn phí 24h',
+          username: `${payState.rawLinkOrId} (@${payState.username})`,
+          itemName: payState.planName,
+          detail: 'Thời hạn dùng thử: 24 giờ',
+          styleInfo: payState.platform.toUpperCase(),
+          extraInfo: 'Miễn phí',
+          memoOrNote: 'Yêu cầu đăng ký gói dùng thử miễn phí'
+        });
+        closeFlowModal();
+        return;
+      }
       if (payState.platform === 'ios' && payState.memberSinceText === 'Tự chọn ngày') {
         const d = document.getElementById('customMemberDate').value;
         if (d) payState.memberSinceText = 'Tự chọn ngày (' + d + ')';
@@ -2248,13 +2543,17 @@
 
     function showFixedOrderForm() {
       const linkDisplay = payState.rawLinkOrId || ('https://locket.cam/' + payState.username);
-      payState.fixedFormContent =
+      const orderForm =
 `THÔNG TIN NÂNG CẤP LOCKET GOLD
 - Link Locket: ${linkDisplay} (@${payState.username})
 - Gói khách dùng: ${payState.planName}
 - Số tiền: ${payState.amountText}
+${payState.discountCode ? `- Mã giảm giá: ${payState.discountCode} (giảm ${new Intl.NumberFormat('vi-VN').format(payState.discountAmountNumber)}đ)` : ''}
 - Thời gian Member Since: ${payState.memberSinceText}
 - Nội dung CK: ${payState.memo}`;
+      payState.fixedFormContent = payState.discountCode
+        ? orderForm.toLocaleUpperCase('vi-VN')
+        : orderForm;
 
       document.getElementById('fixedTemplateText').textContent = payState.fixedFormContent;
       document.getElementById('adminZaloLink').href = ZALO_PHONE;
@@ -2265,10 +2564,12 @@
         orderType: 'Nâng cấp Locket Gold',
         username: `${linkDisplay} (@${payState.username})`,
         itemName: payState.planName,
-        detail: payState.memberSinceText,
+        detail: `${payState.memberSinceText}${payState.discountCode ? ` | Mã giảm giá: ${payState.discountCode} (giảm ${payState.discountAmountNumber}đ)` : ''}`,
         styleInfo: payState.platform.toUpperCase(),
         extraInfo: payState.amountText,
-        memoOrNote: payState.memo
+        memoOrNote: payState.memo,
+        // Nguyên văn biểu mẫu khách sao chép/gửi Admin; Apps Script có thể lưu cột này vào Sheet.
+        messageToAdmin: payState.fixedFormContent
       });
     }
 
