@@ -1267,9 +1267,97 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+
+    /* Nút hỗ trợ khách hàng nổi */
+    .support-widget {
+      position: fixed;
+      right: 22px;
+      bottom: 96px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .support-menu {
+      display: none;
+      min-width: 190px;
+      padding: 8px;
+      background: #fffdf9;
+      border: 2px solid var(--border-ink);
+      box-shadow: 4px 4px 0 var(--border-ink);
+    }
+    .support-menu.open { display: grid; gap: 7px; }
+    .support-menu a {
+      display: block;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1.5px solid var(--border-ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .support-menu a:hover { background: #ffedc9; transform: translateY(-1px); }
+    .support-bubble {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      overflow: hidden;
+      border: 3px solid var(--border-ink);
+      border-radius: 50%;
+      background: var(--red-primary);
+      color: #fff;
+      box-shadow: 3px 4px 0 var(--border-ink), 0 0 18px rgba(255, 205, 82, 0.7);
+      cursor: pointer;
+      animation: supportGlow 2.8s ease-in-out infinite;
+    }
+    .support-bubble::after {
+      content: "";
+      position: absolute;
+      top: -45%;
+      left: -75%;
+      width: 45%;
+      height: 190%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+      transform: rotate(28deg);
+      animation: supportShine 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .support-bubble-icon { font-size: 26px; line-height: 1; }
+    .support-bubble-label { margin-top: 2px; font-size: 9px; font-weight: 900; line-height: 1; }
+    @keyframes supportShine {
+      0%, 55% { left: -75%; opacity: 0; }
+      65% { opacity: 1; }
+      85%, 100% { left: 135%; opacity: 0; }
+    }
+    @keyframes supportGlow {
+      0%, 100% { box-shadow: 3px 4px 0 var(--border-ink), 0 0 10px rgba(255, 205, 82, 0.35); }
+      50% { box-shadow: 3px 4px 0 var(--border-ink), 0 0 24px rgba(255, 205, 82, 0.95); }
+    }
+    @media (max-width: 640px) {
+      .support-widget { right: 14px; bottom: 88px; }
+      .support-bubble { width: 58px; height: 58px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .support-bubble, .support-bubble::after { animation: none; }
+    }
   </style>
 </head>
 <body>
+
+  <div class="support-widget">
+    <div class="support-menu" id="supportMenu" aria-label="Kênh hỗ trợ khách hàng">
+      <a href="https://zalo.me/0798588102" target="_blank" rel="noopener noreferrer">Hỗ trợ Zalo</a>
+      <a href="https://www.facebook.com/profile.php?id=61560326102211" target="_blank" rel="noopener noreferrer">Hỗ trợ Facebook</a>
+    </div>
+    <button type="button" class="support-bubble" id="supportBubble" aria-label="Mở hỗ trợ khách hàng" aria-expanded="false" aria-controls="supportMenu" onclick="toggleSupportMenu(event)">
+      <span class="support-bubble-icon" aria-hidden="true">☎</span>
+      <span class="support-bubble-label">CSKH</span>
+    </button>
+  </div>
 
   <div class="toast-notice" id="toastNotice">✅ Đã gửi yêu cầu về Google Sheet thành công!</div>
 
@@ -1338,14 +1426,14 @@
       document.getElementById('studioOrderStatusModal').classList.add('open');
     }
 
-    function showStudioOrderResult(success) {
+    function showStudioOrderResult(success, message) {
       const icon = document.getElementById('studioOrderStatusIcon');
       icon.className = 'order-status-icon ' + (success ? 'success' : 'failure');
       icon.textContent = success ? '✓' : '✕';
       document.getElementById('studioOrderStatusTitle').textContent = success ? 'Gửi yêu cầu thành công!' : 'Gửi yêu cầu chưa thành công';
-      document.getElementById('studioOrderStatusMessage').textContent = success
-        ? 'Tài khoản đã có trong dữ liệu. Yêu cầu tạo khung đã được gửi.'
-        : 'Không tìm thấy tài khoản trong dữ liệu hoặc không thể gửi đơn. Vui lòng kiểm tra lại username và thử lại.';
+      document.getElementById('studioOrderStatusMessage').textContent = message || (success
+        ? 'Tài khoản iOS đã có trong dữ liệu. Yêu cầu tạo khung đã được gửi.'
+        : 'Không tìm thấy tài khoản trong dữ liệu hoặc không thể gửi đơn. Vui lòng kiểm tra lại username và thử lại.');
       document.getElementById('studioOrderBackButton').style.display = 'block';
     }
 
@@ -1881,7 +1969,8 @@
     // Dán URL Web App Apps Script nhận đơn Google Sheet vào giữa hai dấu nháy này.
     const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwcv-pdth3AtTNYIt_h28LBMM6In1wl86ABuOsgJZzJrmcIgyiaedzDLEuXB0ss_zA/exec';
     // Dán URL Web App Apps Script kiểm tra username tại đây.
-    // Web App cần trả JSON dạng {"exists": true} khi username có trong kho.
+    // Web App cần trả JSON dạng {"exists": true, "platform": "iOS"} khi tìm thấy username.
+    // platform có thể là "iOS" hoặc "Android" (hoặc tên gói có chứa các từ này).
     const SHEET_LOOKUP_URL = 'https://script.google.com/macros/s/AKfycbz7lzZB0QtadqIl3Ui4R30PCPeie68nAuc1Mwf0BtnQSes3bmmgrJnh3yQxWF87s8A/exec';
     const BANK_ID = 'VCB';
     const ACCOUNT_NO = '9798588102';
@@ -1956,7 +2045,7 @@
         body: JSON.stringify(payload)
       })
       .then(() => {
-        showToast('✅ Đã gửi yêu cầu. Hãy kiểm tra Google Sheet.');
+        showToast('✅ Đã gửi yêu cầu về hệ thống.Liên hệ Admin để nhận hỗ trợ.');
         return true;
       })
       .catch(() => {
@@ -1964,6 +2053,19 @@
         return false;
       });
     }
+
+    function toggleSupportMenu(event) {
+      event.stopPropagation();
+      const menu = document.getElementById('supportMenu');
+      const button = document.getElementById('supportBubble');
+      const isOpen = menu.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    document.addEventListener('click', () => {
+      document.getElementById('supportMenu').classList.remove('open');
+      document.getElementById('supportBubble').setAttribute('aria-expanded', 'false');
+    });
 
     function showToast(msg) {
       const el = document.getElementById('toastNotice');
@@ -2231,11 +2333,11 @@
       pill.style.color = btn.style.color || '#fff';
     }
 
-    async function isStudioUsernameInSheet() {
+    async function getStudioAccountFromSheet() {
       const endpoint = SHEET_LOOKUP_URL.trim();
       if (!endpoint || endpoint.includes('DAN_LINK_')) {
         showToast('⚠️ Hãy cấu hình SHEET_LOOKUP_URL trong mã nguồn trước.');
-        return false;
+        return { status: 'error' };
       }
 
       try {
@@ -2244,13 +2346,23 @@
         const response = await fetch(url.toString(), { method: 'GET', cache: 'no-store' });
         if (!response.ok) throw new Error('Lookup request failed');
         const result = await response.json();
-        if (result && result.exists === true) return true;
-        showToast('⛔ Username này chưa có trong kho Google Sheet nên chưa thể dùng khung.');
-        return false;
+        if (!result || result.exists !== true) {
+          showToast('⛔ Username này chưa có trong kho Google Sheet nên chưa thể dùng khung.');
+          return { status: 'missing' };
+        }
+
+        const packageInfo = [result.platform, result.plan, result.package, result.packageName, result.device]
+          .find(value => typeof value === 'string' && value.trim());
+        const normalizedPlatform = String(packageInfo || '').toLowerCase();
+        if (/android|and\s*roi/.test(normalizedPlatform)) return { status: 'android' };
+        if (/ios|iphone|ipad/.test(normalizedPlatform)) return { status: 'ios' };
+
+        showToast('⚠️ Dữ liệu tra cứu chưa trả về loại gói iOS/Android.');
+        return { status: 'unknown' };
       } catch (error) {
         console.error('Không thể kiểm tra username trong Google Sheet:', error);
         showToast('⚠️ Không kết nối/đọc được kho. Kiểm tra URL và cấu hình Apps Script trả JSON.');
-        return false;
+        return { status: 'error' };
       }
     }
 
@@ -2297,8 +2409,16 @@
       pendingStudioOrderType = '';
       showStudioOrderLoading();
 
-      if (!(await isStudioUsernameInSheet())) {
-        showStudioOrderResult(false);
+      const accountCheck = await getStudioAccountFromSheet();
+      if (accountCheck.status !== 'ios') {
+        const errorMessage = accountCheck.status === 'android'
+          ? 'Tính năng tạo Khung Widget và Photobooth hiện chỉ hỗ trợ tài khoản iOS. Gói Android chưa được hỗ trợ.'
+          : accountCheck.status === 'missing'
+            ? 'Không tìm thấy username trong Google Sheet. Vui lòng kiểm tra tài khoản đã đăng ký và thử lại.'
+            : accountCheck.status === 'unknown'
+              ? 'Đã tìm thấy tài khoản nhưng chưa xác định được gói iOS hay Android. Vui lòng thử lại sau hoặc liên hệ Admin.'
+              : 'Không thể kiểm tra tài khoản trong Google Sheet. Vui lòng kiểm tra lại username và thử lại.';
+        showStudioOrderResult(false, errorMessage);
         return;
       }
 
@@ -2309,7 +2429,7 @@
           username: `${studioState.rawInput} (@${studioState.username})`,
           itemName: studioState.selectedWidget.name,
           detail: studioState.selectedWidget.img || 'Ảnh tự tải lên',
-          styleInfo: 'Chọn trực tiếp từ ảnh mẫu',
+          styleInfo: 'iOS | Chọn trực tiếp từ ảnh mẫu',
           extraInfo: 'Đã lên Gold',
           contactInfo: contact,
           memoOrNote: 'Tạo khung thủ công qua nguồn'
@@ -2320,7 +2440,7 @@
           username: `${studioState.rawInput} (@${studioState.username})`,
           itemName: studioState.selectedPb.name,
           detail: studioState.selectedPb.img || 'Ảnh tự tải lên',
-          styleInfo: 'Chọn trực tiếp từ ảnh mẫu',
+          styleInfo: 'iOS | Chọn trực tiếp từ ảnh mẫu',
           extraInfo: 'Đã lên Gold',
           contactInfo: contact,
           memoOrNote: 'Tạo khung thủ công qua nguồn'
@@ -2409,7 +2529,9 @@
       payState.discountCode = '';
       payState.discountAmountNumber = 0;
       payState.platform = platform;
-      payState.memberSinceText = platform === 'ios' ? 'Cổ điển (2004)' : 'Không áp dụng (Android)';
+      payState.memberSinceText = amountNumber === 0
+        ? 'Không áp dụng (gói dùng thử miễn phí 24 giờ)'
+        : platform === 'ios' ? 'Cổ điển (2004)' : 'Không áp dụng (Android)';
 
       document.getElementById('step1PlanName').textContent = planName;
       document.getElementById('step1PlanPrice').textContent = amountText;
@@ -2500,27 +2622,13 @@
     function goToPaymentStep() {
       if (payState.amountNumber === 0) {
         const isDiscountedFree = payState.discountCode && payState.baseAmountNumber > 0;
-        if (isDiscountedFree) {
-          const code = 'LG' + Math.floor(100000 + Math.random() * 900000);
-          const slug = payState.username.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 10) || 'USER';
-          payState.memo = `LOCKET ${code} ${slug}`;
-          document.getElementById('stepLookup').style.display = 'none';
-          document.getElementById('stepPayment').style.display = 'block';
-          document.getElementById('paymentTransferDetails').style.display = 'none';
-          showFixedOrderForm();
-          return;
-        }
-
-        sendOrderToGoogleSheet({
-          orderType: 'Đăng ký Locket Gold miễn phí 24h',
-          username: `${payState.rawLinkOrId} (@${payState.username})`,
-          itemName: payState.planName,
-          detail: 'Thời hạn dùng thử: 24 giờ',
-          styleInfo: payState.platform.toUpperCase(),
-          extraInfo: 'Miễn phí',
-          memoOrNote: 'Yêu cầu đăng ký gói dùng thử miễn phí'
-        });
-        closeFlowModal();
+        const code = 'LG' + Math.floor(100000 + Math.random() * 900000);
+        const slug = payState.username.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 10) || 'USER';
+        payState.memo = `LOCKET ${code} ${slug}`;
+        document.getElementById('stepLookup').style.display = 'none';
+        document.getElementById('stepPayment').style.display = 'block';
+        document.getElementById('paymentTransferDetails').style.display = 'none';
+        showFixedOrderForm();
         return;
       }
       if (payState.platform === 'ios' && payState.memberSinceText === 'Tự chọn ngày') {
@@ -2543,14 +2651,16 @@
 
     function showFixedOrderForm() {
       const linkDisplay = payState.rawLinkOrId || ('https://locket.cam/' + payState.username);
+      const isFreeTrial = payState.planName === 'Miễn phí 24h (iOS)';
       const orderForm =
-`THÔNG TIN NÂNG CẤP LOCKET GOLD
+`${isFreeTrial ? 'THÔNG TIN ĐĂNG KÝ DÙNG THỬ LOCKET GOLD' : 'THÔNG TIN NÂNG CẤP LOCKET GOLD'}
 - Link Locket: ${linkDisplay} (@${payState.username})
 - Gói khách dùng: ${payState.planName}
 - Số tiền: ${payState.amountText}
+${isFreeTrial ? '- Thời hạn dùng thử: 24 giờ' : ''}
 ${payState.discountCode ? `- Mã giảm giá: ${payState.discountCode} (giảm ${new Intl.NumberFormat('vi-VN').format(payState.discountAmountNumber)}đ)` : ''}
 - Thời gian Member Since: ${payState.memberSinceText}
-- Nội dung CK: ${payState.memo}`;
+${isFreeTrial ? `- Nội dung CK: ${payState.memo}\n- Ghi chú: Yêu cầu Admin kích hoạt gói dùng thử miễn phí` : `- Nội dung CK: ${payState.memo}`}`;
       payState.fixedFormContent = payState.discountCode
         ? orderForm.toLocaleUpperCase('vi-VN')
         : orderForm;
@@ -2561,10 +2671,12 @@ ${payState.discountCode ? `- Mã giảm giá: ${payState.discountCode} (giảm $
       document.getElementById('fixedFormBox').style.display = 'block';
 
       sendOrderToGoogleSheet({
-        orderType: 'Nâng cấp Locket Gold',
+        orderType: isFreeTrial ? 'Đăng ký Locket Gold miễn phí 24h' : 'Nâng cấp Locket Gold',
         username: `${linkDisplay} (@${payState.username})`,
         itemName: payState.planName,
-        detail: `${payState.memberSinceText}${payState.discountCode ? ` | Mã giảm giá: ${payState.discountCode} (giảm ${payState.discountAmountNumber}đ)` : ''}`,
+        detail: isFreeTrial
+          ? 'Thời hạn dùng thử: 24 giờ'
+          : `${payState.memberSinceText}${payState.discountCode ? ` | Mã giảm giá: ${payState.discountCode} (giảm ${payState.discountAmountNumber}đ)` : ''}`,
         styleInfo: payState.platform.toUpperCase(),
         extraInfo: payState.amountText,
         memoOrNote: payState.memo,
