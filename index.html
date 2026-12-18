@@ -381,17 +381,42 @@
     .check-box { width: 20px; height: 20px; border-radius: 5px; background: #fef3c7; border: 1.5px solid var(--border-ink); color: #b45309; display: grid; place-items: center; font-size: 12px; font-weight: 900; flex-shrink: 0; }
     .plan-card.featured .check-box { background: var(--gold-badge); color: var(--text-dark); }
 
-    .gift-section { border: 2px dashed var(--red-primary); border-radius: 12px; padding: 12px; margin-bottom: 18px; background: rgba(201, 51, 56, 0.04); }
-    .plan-card.featured .gift-section { border-color: var(--gold-badge); background: rgba(0, 0, 0, 0.16); }
-    .gift-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 11px; font-weight: 800; }
-    .gift-badge-title { background: var(--red-primary); color: #fff; padding: 3px 8px; border-radius: 5px; }
-    .plan-card.featured .gift-badge-title { background: var(--gold-badge); color: var(--text-dark); }
-    .gift-more { background: var(--text-dark); color: #fff; padding: 2px 7px; border-radius: 5px; }
-    .gift-item { display: flex; align-items: center; justify-content: space-between; background: #fff; color: var(--text-dark); border: 1.5px solid var(--border-ink); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
-    .plan-card.featured .gift-item { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.3); }
-    .free-tag { background: #2f855a; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
-    .gift-item-label { display: flex; align-items: center; gap: 8px; }
-    .gift-item-label img { width: 24px; height: 24px; object-fit: contain; border-radius: 5px; flex-shrink: 0; }
+    .gift-section {
+      border: 2px dashed #b42332;
+      border-radius: 0;
+      padding: 12px;
+      margin: 10px 0 18px;
+      background: #fff1e8;
+    }
+    .gift-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: -20px 0 10px; font-size: 12px; font-weight: 900; }
+    .gift-badge-title {
+      background: #cf3440;
+      color: #fff;
+      padding: 4px 10px;
+      border: 2px solid var(--border-ink);
+      box-shadow: 2px 2px 0 var(--border-ink);
+    }
+    .gift-more { background: #261b12; color: #ffd45b; padding: 3px 8px; border: 2px solid var(--border-ink); }
+    .gift-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      color: var(--text-dark);
+      border: 2px solid #49382b;
+      border-radius: 0;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      box-shadow: 2px 2px 0 rgba(38, 27, 18, 0.12);
+    }
+    .gift-item:last-child { margin-bottom: 0; }
+    .free-tag { background: #12a66a; color: #fff; font-size: 10px; font-weight: 900; padding: 2px 7px; border: 1.5px solid #14532d; }
+    .gift-item-label { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .gift-item-label img, .gift-app-icon { width: 26px; height: 26px; object-fit: contain; border-radius: 7px; flex-shrink: 0; }
+    .gift-app-icon { display: grid; place-items: center; background: #f04462; color: #fff; font-size: 14px; border: 1px solid var(--border-ink); }
 
     .btn-upgrade {
       width: 100%;
@@ -1063,6 +1088,8 @@
       overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
+    #fixedOrderModal { z-index: 120; }
+    #fixedOrderModal .neo-dialog { max-height: calc(100vh - 48px); overflow-y: auto; }
 
     .neo-dialog {
       background: var(--modal-cream);
@@ -1537,13 +1564,6 @@
               <li><span class="check-box">✓</span><span>Theme tự chọn</span></li>
               <li><span class="check-box">✓</span><span>Icon app tự chọn</span></li>
             </ul>
-            <div class="gift-section">
-              <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+4 App</span></div>
-              <div class="gift-item"><span class="gift-item-label"><img src="https://play-lh.googleusercontent.com/7ynvVIRdhJNAngCg_GI7i8TtH8BqkJYmffeUHsG-mJOdzt1XLvGmbsKuc5Q1SInBjDKN" alt="Spotify" />Tặng Spotify Premium</span><span class="free-tag">FREE</span></div>
-              <div class="gift-item"><span class="gift-item-label"><img src="https://downloadr2.apkmirror.com/wp-content/uploads/2023/10/33/653ae33ec9106_com.google.android.youtube.tv.png" alt="YouTube" />Tặng YouTube Premium</span><span class="free-tag">FREE</span></div>
-              <div class="gift-item"><span class="gift-item-label"><img src="https://tse2.mm.bing.net/th/id/OIP.UTzyqzaAjrGQWXu5ff0CPwHaDz?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="SoundCloud" />Tặng SoundCloud Go+</span><span class="free-tag">FREE</span></div>
-              <div class="gift-item"><span class="gift-item-label"><img src="https://cdn-media.sforum.vn/storage/app/media/wp-content/uploads/2023/10/tai-wink-ung-dung-chinh-sua-anh-video-thumb.jpg" alt="Wink" />Tặng Wink VIP</span><span class="free-tag">FREE</span></div>
-            </div>
           </div>
           <button class="btn-upgrade" onclick="openModalFlow('Gói Android', 15000, '15.000đ', 'android')">Nâng cấp ngay</button>
         </div>
@@ -1593,11 +1613,12 @@
               <li><span class="check-box">✓</span><span>Filter AI 9999 lượt/ngày</span></li>
             </ul>
             <div class="gift-section">
-              <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+4 App</span></div>
+              <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+5 App</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://play-lh.googleusercontent.com/7ynvVIRdhJNAngCg_GI7i8TtH8BqkJYmffeUHsG-mJOdzt1XLvGmbsKuc5Q1SInBjDKN" alt="Spotify" />Tặng Spotify Premium</span><span class="free-tag">FREE</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://downloadr2.apkmirror.com/wp-content/uploads/2023/10/33/653ae33ec9106_com.google.android.youtube.tv.png" alt="YouTube" />Tặng YouTube Premium</span><span class="free-tag">FREE</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://tse2.mm.bing.net/th/id/OIP.UTzyqzaAjrGQWXu5ff0CPwHaDz?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="SoundCloud" />Tặng SoundCloud Go+</span><span class="free-tag">FREE</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://cdn-media.sforum.vn/storage/app/media/wp-content/uploads/2023/10/tai-wink-ung-dung-chinh-sua-anh-video-thumb.jpg" alt="Wink" />Tặng Wink VIP</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><span class="gift-app-icon" aria-hidden="true">M</span>Tặng Meitu VIP</span><span class="free-tag">FREE</span></div>
             </div>
           </div>
           <button class="btn-upgrade" onclick="openModalFlow('1 Năm (iOS)', 39000, '39.000đ', 'ios')">Nâng cấp ngay</button>
@@ -1627,11 +1648,12 @@
               <li><span class="check-box">✓</span><span>Filter AI 9999 lượt/ngày</span></li>
             </ul>
             <div class="gift-section">
-              <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+4 App</span></div>
+              <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+5 App</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://play-lh.googleusercontent.com/7ynvVIRdhJNAngCg_GI7i8TtH8BqkJYmffeUHsG-mJOdzt1XLvGmbsKuc5Q1SInBjDKN" alt="Spotify" />Tặng Spotify Premium</span><span class="free-tag">FREE</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://downloadr2.apkmirror.com/wp-content/uploads/2023/10/33/653ae33ec9106_com.google.android.youtube.tv.png" alt="YouTube" />Tặng YouTube Premium</span><span class="free-tag">FREE</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://tse2.mm.bing.net/th/id/OIP.UTzyqzaAjrGQWXu5ff0CPwHaDz?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="SoundCloud" />Tặng SoundCloud Go+</span><span class="free-tag">FREE</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://cdn-media.sforum.vn/storage/app/media/wp-content/uploads/2023/10/tai-wink-ung-dung-chinh-sua-anh-video-thumb.jpg" alt="Wink" />Tặng Wink VIP</span><span class="free-tag">FREE</span></div>
+              <div class="gift-item"><span class="gift-item-label"><span class="gift-app-icon" aria-hidden="true">M</span>Tặng Meitu VIP</span><span class="free-tag">FREE</span></div>
             </div>
           </div>
           <button class="btn-upgrade" onclick="openModalFlow('Vĩnh viễn (iOS)', 79000, '79.000đ', 'ios')">Nâng cấp ngay</button>
@@ -1947,16 +1969,26 @@
         <div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:6px;">Nếu bạn đã chuyển khoản vui lòng nhấn vào đây</div>
         </div>
 
-        <div id="fixedFormBox" style="display:none; margin-top:14px; border:2px solid var(--border-ink); background:#fffdf9; padding:12px;">
-          <div style="background:#fef3c7; border:1.5px solid var(--border-ink); padding:8px; font-size:12.5px; font-weight:800; text-align:center;">
-            Vui lòng sao chép biểu mẫu và gửi cho Admin để nâng cấp.
-          </div>
-          <div class="fixed-template-pre" id="fixedTemplateText"></div>
-          <button type="button" class="btn-copy-sm" style="width:100%; padding:10px; background:var(--gold-badge); font-size:13.5px;" onclick="copyTextSafe(payState.fixedFormContent, this)">📋 Sao chép biểu mẫu</button>
-          <div class="contact-admin-btns">
-            <a id="adminZaloLink" href="#" target="_blank" class="btn-admin-zalo">💬 Gửi qua Zalo</a>
-            <a id="adminFbLink" href="#" target="_blank" class="btn-admin-fb">📘 Gửi qua Facebook</a>
-          </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="fixedOrderModal" onclick="closeFixedOrderModal(event)">
+    <div class="neo-dialog" role="dialog" aria-modal="true" aria-labelledby="fixedOrderTitle">
+      <div class="dialog-top-row">
+        <span class="dialog-kicker">THÔNG TIN ĐƠN HÀNG</span>
+        <button type="button" class="dialog-close" onclick="closeFixedOrderModal()" aria-label="Đóng">✕</button>
+      </div>
+      <h2 id="fixedOrderTitle" style="font-size:20px; font-weight:900; margin-bottom:12px;">Gửi thông tin cho Admin</h2>
+      <div id="fixedFormBox" style="border:2px solid var(--border-ink); background:#fffdf9; padding:12px;">
+        <div style="background:#fef3c7; border:1.5px solid var(--border-ink); padding:8px; font-size:12.5px; font-weight:800; text-align:center;">
+          Vui lòng sao chép biểu mẫu và gửi cho Admin để nâng cấp.
+        </div>
+        <div class="fixed-template-pre" id="fixedTemplateText"></div>
+        <button type="button" class="btn-copy-sm" style="width:100%; padding:10px; background:var(--gold-badge); font-size:13.5px;" onclick="copyTextSafe(payState.fixedFormContent, this)">📋 Sao chép biểu mẫu</button>
+        <div class="contact-admin-btns">
+          <a id="adminZaloLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-admin-zalo">💬 Gửi qua Zalo</a>
+          <a id="adminFbLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-admin-fb">📘 Gửi qua Facebook</a>
         </div>
       </div>
     </div>
@@ -2094,7 +2126,7 @@
     function openGuideVideo(event) {
       event.preventDefault();
       if (!GUIDE_VIDEO_URL || GUIDE_VIDEO_URL.includes('DAN_LINK_')) {
-        showToast('Hãy thay GUIDE_VIDEO_URL bằng link video trong mã nguồn.');
+        showToast('Chưa Có Sẵn Videp.');
         return;
       }
       window.open(GUIDE_VIDEO_URL, '_blank', 'noopener');
@@ -2542,7 +2574,7 @@
       document.getElementById('stepPayment').style.display = 'none';
       document.getElementById('paymentTransferDetails').style.display = 'block';
       document.getElementById('idVerifiedSection').style.display = 'none';
-      document.getElementById('fixedFormBox').style.display = 'none';
+      document.getElementById('fixedOrderModal').classList.remove('open');
       document.getElementById('locketLinkInput').value = '';
       document.getElementById('memberSinceBox').style.display = platform === 'ios' && amountNumber > 0 ? 'block' : 'none';
       document.getElementById('discountCodeBox').style.display = amountNumber > 0 ? 'block' : 'none';
@@ -2557,6 +2589,12 @@
     function closeFlowModal(e) {
       if (!e || e.target.id === 'flowModal' || e.target.classList.contains('dialog-close')) {
         document.getElementById('flowModal').classList.remove('open');
+      }
+    }
+
+    function closeFixedOrderModal(event) {
+      if (!event || event.target.id === 'fixedOrderModal' || event.target.classList.contains('dialog-close')) {
+        document.getElementById('fixedOrderModal').classList.remove('open');
       }
     }
 
@@ -2668,7 +2706,7 @@ ${isFreeTrial ? `- Nội dung CK: ${payState.memo}\n- Ghi chú: Yêu cầu Admin
       document.getElementById('fixedTemplateText').textContent = payState.fixedFormContent;
       document.getElementById('adminZaloLink').href = ZALO_PHONE;
       document.getElementById('adminFbLink').href = FACEBOOK_URL;
-      document.getElementById('fixedFormBox').style.display = 'block';
+      document.getElementById('fixedOrderModal').classList.add('open');
 
       sendOrderToGoogleSheet({
         orderType: isFreeTrial ? 'Đăng ký Locket Gold miễn phí 24h' : 'Nâng cấp Locket Gold',
