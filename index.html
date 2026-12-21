@@ -1613,7 +1613,7 @@
               <li><span class="check-box">✓</span><span>Filter AI 9999 lượt/ngày</span></li>
             </ul>
             <div class="gift-section">
-              <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+5 App</span></div>
+              <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+4 App</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://play-lh.googleusercontent.com/7ynvVIRdhJNAngCg_GI7i8TtH8BqkJYmffeUHsG-mJOdzt1XLvGmbsKuc5Q1SInBjDKN" alt="Spotify" />Tặng Spotify Premium</span><span class="free-tag">FREE</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://downloadr2.apkmirror.com/wp-content/uploads/2023/10/33/653ae33ec9106_com.google.android.youtube.tv.png" alt="YouTube" />Tặng YouTube Premium</span><span class="free-tag">FREE</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://tse2.mm.bing.net/th/id/OIP.UTzyqzaAjrGQWXu5ff0CPwHaDz?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="SoundCloud" />Tặng SoundCloud Go+</span><span class="free-tag">FREE</span></div>
@@ -1648,7 +1648,7 @@
               <li><span class="check-box">✓</span><span>Filter AI 9999 lượt/ngày</span></li>
             </ul>
             <div class="gift-section">
-              <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+5 App</span></div>
+              <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+4 App</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://play-lh.googleusercontent.com/7ynvVIRdhJNAngCg_GI7i8TtH8BqkJYmffeUHsG-mJOdzt1XLvGmbsKuc5Q1SInBjDKN" alt="Spotify" />Tặng Spotify Premium</span><span class="free-tag">FREE</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://downloadr2.apkmirror.com/wp-content/uploads/2023/10/33/653ae33ec9106_com.google.android.youtube.tv.png" alt="YouTube" />Tặng YouTube Premium</span><span class="free-tag">FREE</span></div>
               <div class="gift-item"><span class="gift-item-label"><img src="https://tse2.mm.bing.net/th/id/OIP.UTzyqzaAjrGQWXu5ff0CPwHaDz?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="SoundCloud" />Tặng SoundCloud Go+</span><span class="free-tag">FREE</span></div>
@@ -2533,12 +2533,7 @@
     });
 
     // Thêm mã ở đây; tên trong plans phải khớp chính xác tên gói.
-    const DISCOUNT_CODES = {
-      'TNKLDP3Y': { plans: ['Gói Android'], percent: 100 },
-      'KHOAMA': { plans: ['Gói Android'], percent: 100 },
-      'KHOAMA': { plans: ['1 Năm (iOS)'], percent: 10 },
-      'KHOAMA': { plans: ['Vĩnh viễn (iOS)'], percent: 12 }
-    };
+    const DISCOUNT_CODES = {};
     let payState = {
       rawLinkOrId: '',
       username: '',
@@ -2629,7 +2624,7 @@
 
       const offer = DISCOUNT_CODES[code];
       if (!code || !offer || !offer.plans.includes(payState.planName)) {
-        status.textContent = 'Mã không hợp lệ hoặc không áp dụng cho gói này.';
+        status.textContent = 'Mã đã hết hạn!.';
         status.style.color = '#b42318';
         document.getElementById('step1PlanPrice').textContent = payState.amountText;
         return;
