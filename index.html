@@ -338,7 +338,7 @@
     .plan-card {
       background: #fff;
       border: 2.5px solid var(--border-ink);
-      border-radius: 18px;
+      border-radius: 0;
       padding: 24px 22px;
       box-shadow: 6px 6px 0 var(--border-ink);
       position: relative;
@@ -371,8 +371,10 @@
     .price-box { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1.5px dashed rgba(0,0,0,0.18); }
     .plan-card.featured .price-box { border-bottom-color: rgba(255,255,255,0.25); }
     .price-main { font-size: 34px; font-weight: 900; }
-    .plan-card.featured .price-main { color: var(--gold-badge); }
+          .plan-card.featured .price-main { color: var(--gold-badge); }
     .price-sub { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+    .price-sub.price-stack { display: block; }
+    .price-sub.price-stack .old-price { display: block; font-size: 12px; margin-bottom: 2px; }
     .old-price { text-decoration: line-through; opacity: 0.65; }
     .discount-pill { background: var(--gold-badge); color: var(--text-dark); font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 5px; border: 1.5px solid var(--border-ink); }
 
@@ -382,6 +384,7 @@
     .plan-card.featured .check-box { background: var(--gold-badge); color: var(--text-dark); }
 
     .gift-section {
+      display: none;
       border: 2px dashed #b42332;
       border-radius: 0;
       padding: 12px;
@@ -703,6 +706,32 @@
       padding: 10px;
       max-width: 320px;
     }
+
+    .studio-demo-notice {
+      margin-bottom: 14px;
+      padding: 12px 15px;
+      background: #fff0f0;
+      border: 2px solid var(--red-primary);
+      box-shadow: 3px 3px 0 var(--border-ink);
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .studio-demo-notice strong { color: var(--red-primary); }
+    .studio-demo-action {
+      display: block;
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: var(--red-btn);
+      color: #fff;
+      border: 2px solid var(--border-ink);
+      box-shadow: 3px 3px 0 var(--border-ink);
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .studio-demo-action:hover { filter: brightness(.92); transform: translateY(-1px); }
 
     #panelPhotobooth .catalog-box {
       display: grid;
@@ -1372,8 +1401,103 @@
       .support-bubble, .support-bubble::after { animation: none; }
     }
   </style>
+  <style>
+    :root {
+      --bg-cream: #fff3df;
+      --bg-dot: #f4d9ac;
+      --modal-cream: #fff8ec;
+      --red-primary: #bd0026;
+      --red-btn: #c9002e;
+      --red-dark: #8f001d;
+      --green-card: #bd0026;
+      --gold-badge: #ffc83d;
+      --text-dark: #32170d;
+      --text-muted: #80604c;
+      --border-ink: #28140c;
+    }
+
+    body {
+      background-color: #fff3df;
+      background-image:
+        radial-gradient(circle at 50% 16%, rgba(255, 206, 91, .32) 0 6px, transparent 7px),
+        radial-gradient(circle at 16% 50%, rgba(255, 173, 184, .26) 0 6px, transparent 7px),
+        radial-gradient(circle at 84% 50%, rgba(255, 173, 184, .26) 0 6px, transparent 7px),
+        radial-gradient(circle at 50% 84%, rgba(255, 206, 91, .32) 0 6px, transparent 7px);
+      background-size: 84px 84px;
+    }
+
+    .top-banner {
+      background: repeating-linear-gradient(-45deg, #bd0026, #bd0026 14px, #a90022 14px, #a90022 28px);
+      border-bottom: 2px solid #ffd45b;
+    }
+    .navbar-wrap { background: #fff8ec; }
+    .lights-garland {
+      height: 26px;
+      align-items: center;
+      background: linear-gradient(#bd0026 0 3px, transparent 3px);
+    }
+    .lights-garland .bulb { display: none; }
+    .tet-hanging {
+      display: inline-block;
+      position: relative;
+      font-size: clamp(18px, 2.1vw, 27px);
+      line-height: 1;
+      filter: drop-shadow(1px 2px 1px rgba(80, 20, 0, .22));
+      animation: tetSway 3s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+    .tet-hanging:nth-child(2n) { animation-delay: -.8s; }
+    @keyframes tetSway { to { transform: rotate(8deg); } }
+    .plan-card.featured { background: #b90027; }
+    .pricing-section { scroll-margin-top: 90px; }
+
+    #tetEffectsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 45;
+      pointer-events: none;
+    }
+    .tet-effects-controls {
+      position: fixed;
+      left: 16px;
+      bottom: 18px;
+      z-index: 76;
+      display: grid;
+      gap: 7px;
+    }
+    .tet-effect-toggle {
+      min-width: 112px;
+      padding: 7px 10px;
+      background: #ffdc72;
+      color: #351408;
+      border: 2px solid #28140c;
+      box-shadow: 3px 3px 0 #28140c;
+      font: 800 12px 'Be Vietnam Pro', sans-serif;
+      text-align: left;
+      cursor: pointer;
+    }
+    .tet-effect-toggle[aria-pressed="false"] { background: #fff8ec; color: #80604c; }
+    .tet-effect-toggle:focus-visible { outline: 3px solid #bd0026; outline-offset: 3px; }
+    @media (max-width: 640px) {
+      .tet-effects-controls { left: 10px; bottom: 12px; gap: 5px; }
+      .tet-effect-toggle { min-width: 102px; padding: 6px 8px; font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tet-hanging { animation: none; }
+    }
+
+  </style>
 </head>
 <body>
+
+  <canvas id="tetEffectsCanvas" aria-hidden="true"></canvas>
+  <div class="tet-effects-controls" aria-label="Điều khiển hiệu ứng Tết">
+    <button type="button" class="tet-effect-toggle" id="fireworksToggle" aria-pressed="true">🎆 Pháo hoa: Bật</button>
+    <button type="button" class="tet-effect-toggle" id="blossomsToggle" aria-pressed="true">🌸 Hoa rơi: Bật</button>
+    <button type="button" class="tet-effect-toggle" id="fireworkSoundToggle" aria-pressed="true">🔊 Âm thanh: Bật</button>
+  </div>
 
   <div class="support-widget">
     <div class="support-menu" id="supportMenu" aria-label="Kênh hỗ trợ khách hàng">
@@ -1381,12 +1505,13 @@
       <a href="https://www.facebook.com/profile.php?id=61560326102211" target="_blank" rel="noopener noreferrer">Hỗ trợ Facebook</a>
     </div>
     <button type="button" class="support-bubble" id="supportBubble" aria-label="Mở hỗ trợ khách hàng" aria-expanded="false" aria-controls="supportMenu" onclick="toggleSupportMenu(event)">
-      <span class="support-bubble-icon" aria-hidden="true">☎</span>
+      <span class="support-bubble-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92z"/></svg></span>
       <span class="support-bubble-label">CSKH</span>
     </button>
   </div>
 
   <div class="toast-notice" id="toastNotice">✅ Đã gửi yêu cầu về Google Sheet thành công!</div>
+
 
   <div class="modal-backdrop" id="studioContactModal" onclick="closeStudioContactModal(event)">
     <div class="neo-dialog" role="dialog" aria-modal="true" aria-labelledby="studioContactTitle">
@@ -1471,8 +1596,8 @@
 
   <!-- Top Banner -->
   <div class="top-banner">
-    <span>🎄 Giáng sinh an lành · Merry Christmas 🎁</span>
-    <button class="btn-mini" onclick="switchMainView('pricing')">Lên Gold đón Noel →</button>
+    <span>🧧 Chúc Mừng Năm Mới · An Khang Thịnh Vượng 🌸</span>
+    <button class="btn-mini" onclick="switchMainView('pricing', 'bang-gia')">Lên Gold đón Tết →</button>
   </div>
 
   <!-- Navbar -->
@@ -1492,10 +1617,10 @@
   </header>
 
   <div class="lights-garland" aria-hidden="true">
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="tet-hanging">🏮</span><span class="tet-hanging">🌸</span><span class="tet-hanging">🧧</span><span class="tet-hanging">🏮</span>
+    <span class="tet-hanging">🌸</span><span class="tet-hanging">🧧</span><span class="tet-hanging">🏮</span><span class="tet-hanging">🌸</span>
+    <span class="tet-hanging">🧧</span><span class="tet-hanging">🏮</span><span class="tet-hanging">🌸</span><span class="tet-hanging">🧧</span>
+    <span class="tet-hanging">🏮</span><span class="tet-hanging">🌸</span><span class="tet-hanging">🧧</span><span class="tet-hanging">🏮</span>
   </div>
 
   <!-- =========================================================================
@@ -1531,14 +1656,8 @@
     </section>
 
     <section id="bang-gia" class="pricing-section">
-      <div class="section-subtitle">🎄 BẢNG GIÁ LOCKET GOLD 🎄</div>
+      <div class="section-subtitle">🧧 BẢNG GIÁ LOCKET GOLD · XUÂN MAY MẮN 🌸</div>
       <h2 class="section-title">Chọn gói, nâng cấp ngay</h2>
-
-      <div class="platform-tabs">
-        <button class="tab-btn active" data-filter="all">✨ Tất cả gói</button>
-        <button class="tab-btn" data-filter="android">🤖 Dành cho Android</button>
-        <button class="tab-btn" data-filter="ios">🍎 Dành cho iOS (iPhone)</button>
-      </div>
 
       <div class="pricing-grid" id="pricingGrid">
         <!-- Gói Android -->
@@ -1547,7 +1666,7 @@
           <div>
             <div class="card-header">
               <div class="card-icon" aria-label="Locket Gold"><img src="https://tse2.mm.bing.net/th/id/OIP.Z0I2AzsU0wyGh0_NcM8tdgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Locket Gold" /></div>
-              <div><h3>Gói Android</h3><p>Dành cho thiết bị Android</p></div>
+              <div><h3>Android Vĩnh Viễn</h3><p>Gói Locket Gold trọn đời cho Android</p></div>
             </div>
             <div class="price-box">
               <div class="price-main">15.000đ</div>
@@ -1570,47 +1689,56 @@
 
         <!-- Gói iOS miễn phí 24 giờ -->
         <div class="plan-card" data-platform="ios">
-          <span class="ribbon-tag green">🍎 iOS · Dùng thử miễn phí</span>
+          <span class="ribbon-tag green">🎁 Dùng thử · 1 ngày</span>
           <div>
             <div class="card-header">
               <div class="card-icon" aria-label="Locket Gold"><img src="https://tse2.mm.bing.net/th/id/OIP.Z0I2AzsU0wyGh0_NcM8tdgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Locket Gold" /></div>
-              <div><h3>Miễn phí 24h (iOS)</h3><p>Dùng thử Locket Gold trong 24 giờ</p></div>
+              <div><h3>Dùng thử 1 ngày</h3><p>Trải nghiệm Locket Gold trên mọi thiết bị</p></div>
             </div>
             <div class="price-box">
               <div class="price-main">0đ</div>
               <div class="price-sub"><span>Không mất phí · Thời hạn 24 giờ</span></div>
             </div>
             <ul class="feature-list">
-              <li><span class="check-box">✓</span><span>Dùng thử Locket Gold trên iOS</span></li>
-              <li><span class="check-box">✓</span><span>Trải nghiệm tính năng Gold trong 24 giờ</span></li>
-              <li><span class="check-box">✓</span><span>Gửi yêu cầu đăng ký miễn phí</span></li>
+              <li><span class="check-box">✓</span><span>Quay video 30s</span></li>
+              <li><span class="check-box">✓</span><span>Up ảnh, video từ bộ sưu tập</span></li>
+              <li><span class="check-box">✓</span><span>Khung widget tự chọn</span></li>
+              <li><span class="check-box">✓</span><span>Theme tự chọn</span></li>
+              <li><span class="check-box">✓</span><span>Icon app tự chọn</span></li>
+              <li><span class="check-box">✓</span><span>Đăng chế độ riêng tư</span></li>
+              <li><span class="check-box">✓</span><span>Quay video có âm thanh gốc</span></li>
+              <li><span class="check-box">✓</span><span>Huy hiệu Gold</span></li>
+              <li><span class="check-box">✓</span><span>Chỉnh màu</span></li>
             </ul>
           </div>
-          <button class="btn-upgrade" onclick="openModalFlow('Miễn phí 24h (iOS)', 0, 'Miễn phí', 'ios')">Đăng ký miễn phí</button>
+          <button class="btn-upgrade" onclick="openModalFlow('Dùng thử 1 ngày', 0, 'Miễn phí', 'all')">Đăng ký miễn phí</button>
         </div>
 
         <!-- Gói iOS 1 Năm -->
         <div class="plan-card featured" data-platform="ios">
-          <span class="ribbon-tag">🍎 iOS · Phổ biến nhất</span>
+          <span class="ribbon-tag">✨ Locket Gold · 1 năm</span>
           <div>
             <div class="card-header">
               <div class="card-icon" aria-label="Locket Gold"><img src="https://tse2.mm.bing.net/th/id/OIP.Z0I2AzsU0wyGh0_NcM8tdgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Locket Gold" /></div>
-              <div><h3>1 Năm (iOS)</h3><p>Thời hạn 365 ngày</p></div>
+              <div><h3>Locket Gold 1 Năm</h3><p>Thời hạn sử dụng 365 ngày</p></div>
             </div>
             <div class="price-box">
               <div class="price-main">39.000đ</div>
-              <div class="price-sub">
+              <div class="price-sub price-stack">
                 <span class="old-price">80.000đ</span>
-                <span class="discount-pill">-51%</span>
                 <span>≈ 3.300đ/tháng</span>
               </div>
             </div>
             <ul class="feature-list">
-              <li><span class="check-box">✓</span><span>Quay video 30 giây có mic</span></li>
+              <li><span class="check-box">✓</span><span>Quay video 30s</span></li>
               <li><span class="check-box">✓</span><span>Up ảnh, video từ bộ sưu tập</span></li>
               <li><span class="check-box">✓</span><span>Khung widget tự chọn</span></li>
-              <li><span class="check-box">✓</span><span>Photobooth miễn phí</span></li>
-              <li><span class="check-box">✓</span><span>Filter AI 9999 lượt/ngày</span></li>
+              <li><span class="check-box">✓</span><span>Theme tự chọn</span></li>
+              <li><span class="check-box">✓</span><span>Icon app tự chọn</span></li>
+              <li><span class="check-box">✓</span><span>Đăng chế độ riêng tư</span></li>
+              <li><span class="check-box">✓</span><span>Quay video có âm thanh gốc</span></li>
+              <li><span class="check-box">✓</span><span>Huy hiệu Gold</span></li>
+              <li><span class="check-box">✓</span><span>Chỉnh màu</span></li>
             </ul>
             <div class="gift-section">
               <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+4 App</span></div>
@@ -1621,31 +1749,34 @@
               <div class="gift-item"><span class="gift-item-label"><span class="gift-app-icon" aria-hidden="true">M</span>Tặng Meitu VIP</span><span class="free-tag">FREE</span></div>
             </div>
           </div>
-          <button class="btn-upgrade" onclick="openModalFlow('1 Năm (iOS)', 39000, '39.000đ', 'ios')">Nâng cấp ngay</button>
+          <button class="btn-upgrade" onclick="openModalFlow('Locket Gold 1 Năm', 39000, '39.000đ', 'all')">Nâng cấp ngay</button>
         </div>
 
         <!-- Gói iOS Vĩnh viễn -->
         <div class="plan-card" data-platform="ios">
-          <span class="ribbon-tag green">🍎 iOS · Tiết kiệm nhất</span>
+          <span class="ribbon-tag green">♾️ Locket Gold · Vĩnh viễn</span>
           <div>
             <div class="card-header">
               <div class="card-icon" aria-label="Locket Gold"><img src="https://tse2.mm.bing.net/th/id/OIP.Z0I2AzsU0wyGh0_NcM8tdgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Locket Gold" /></div>
-              <div><h3>Vĩnh viễn (iOS)</h3><p>Dùng trọn đời</p></div>
+              <div><h3>Locket Gold Vĩnh Viễn</h3><p>Thanh toán một lần, sử dụng trọn đời</p></div>
             </div>
             <div class="price-box">
-              <div class="price-main">79.000đ</div>
-              <div class="price-sub">
-                <span class="old-price">150.000đ</span>
-                <span class="discount-pill">-48%</span>
+              <div class="price-main">99.000đ</div>
+              <div class="price-sub price-stack">
+                <span class="old-price">199.000đ</span>
                 <span>Trả 1 lần, dùng mãi</span>
               </div>
             </div>
             <ul class="feature-list">
-              <li><span class="check-box">✓</span><span>Quay video 30 giây có mic</span></li>
+              <li><span class="check-box">✓</span><span>Quay video 30s</span></li>
               <li><span class="check-box">✓</span><span>Up ảnh, video từ bộ sưu tập</span></li>
               <li><span class="check-box">✓</span><span>Khung widget tự chọn</span></li>
-              <li><span class="check-box">✓</span><span>Photobooth miễn phí</span></li>
-              <li><span class="check-box">✓</span><span>Filter AI 9999 lượt/ngày</span></li>
+              <li><span class="check-box">✓</span><span>Theme tự chọn</span></li>
+              <li><span class="check-box">✓</span><span>Icon app tự chọn</span></li>
+              <li><span class="check-box">✓</span><span>Đăng chế độ riêng tư</span></li>
+              <li><span class="check-box">✓</span><span>Quay video có âm thanh gốc</span></li>
+              <li><span class="check-box">✓</span><span>Huy hiệu Gold</span></li>
+              <li><span class="check-box">✓</span><span>Chỉnh màu</span></li>
             </ul>
             <div class="gift-section">
               <div class="gift-header"><span class="gift-badge-title">🎁 QUÀ TẶNG KÈM THEO</span><span class="gift-more">+4 App</span></div>
@@ -1656,7 +1787,7 @@
               <div class="gift-item"><span class="gift-item-label"><span class="gift-app-icon" aria-hidden="true">M</span>Tặng Meitu VIP</span><span class="free-tag">FREE</span></div>
             </div>
           </div>
-          <button class="btn-upgrade" onclick="openModalFlow('Vĩnh viễn (iOS)', 79000, '79.000đ', 'ios')">Nâng cấp ngay</button>
+          <button class="btn-upgrade" onclick="openModalFlow('Locket Gold Vĩnh Viễn', 99000, '99.000đ', 'all')">Nâng cấp ngay</button>
         </div>
       </div>
 
@@ -1730,43 +1861,17 @@
         <div>
           <span class="studio-kicker">TIỆN ÍCH LOCKET</span>
           <h1>Khung, Caption & Photobooth</h1>
-          <p>Nhập username/link Locket, nhấp chọn trực tiếp mẫu khung hoặc nhập caption bạn thích để gửi về hệ thống cho Admin tạo thủ công.</p>
+          <p>Chọn khung, Photobooth hoặc chỉnh caption để xem mô phỏng. Các tính năng đã được tích hợp sẵn trong ứng dụng sau khi mua gói.</p>
           <div class="steps-row">
-            <div class="step-chip"><span>1</span> Nhập username</div>
-            <div class="step-chip"><span>2</span> Nhấp chọn khung</div>
-            <div class="step-chip"><span>3</span> Bấm Gửi đơn</div>
+            <div class="step-chip"><span>1</span> Chọn tiện ích</div>
+            <div class="step-chip"><span>2</span> Chọn mẫu hoặc tùy chỉnh</div>
+            <div class="step-chip"><span>3</span> Xem mô phỏng</div>
           </div>
         </div>
         <div style="font-size:60px;">🧸</div>
       </div>
 
-      <!-- Thanh nhập tài khoản Locket -->
-      <div class="account-bar">
-        <div id="studioAccountInputArea">
-          <div class="account-bar-label">👤 Username hoặc link Locket đã lên Gold</div>
-          <div class="account-input-group">
-            <input type="text" id="studioUserInput" class="neo-input" placeholder="vd: tonton hoặc https://locket.cam/tonton" />
-            <button type="button" class="btn-neo-red" onclick="connectStudioAccount()">Xác nhận</button>
-          </div>
-          <p style="font-size:12px; color:var(--text-muted); margin-top:6px;">
-            Chưa có Gold? <a href="#" onclick="switchMainView('pricing'); return false;" style="color:var(--red-btn); font-weight:800;">Mua ngay</a>
-          </p>
-        </div>
-
-        <div class="account-connected-row" id="studioAccountConnected">
-          <div class="connected-user">
-            <div class="connected-avatar" id="studioAvatarChar">T</div>
-            <div>
-              <div style="font-size:11.5px; color:var(--text-muted); font-weight:700;">Đang chọn cho tài khoản</div>
-              <strong style="font-size:16px;" id="studioUserDisplay">Tonton</strong>
-              <div style="font-size:12.5px; color:var(--text-muted);" id="studioUserHandle">@tonton</div>
-            </div>
-          </div>
-          <button type="button" class="btn-switch-acc" onclick="resetStudioAccount()">Đổi tài khoản</button>
-        </div>
-      </div>
-
-      <!-- 3 Tab lớn -->
+            <!-- 3 Tab lớn -->
       <div class="studio-tabs">
         <button class="studio-tab-card active" data-tab="widget" onclick="switchStudioTab('widget', this)">
           <div class="studio-tab-icon">🧸</div>
@@ -1784,6 +1889,7 @@
 
       <!-- TAB 1: KHUNG WIDGET (ẢNH THẬT + TÊN KHUNG) -->
       <div id="panelWidget" class="studio-panel active">
+        <div class="studio-demo-notice"><strong>📌 MÔ PHỎNG TRẢI NGHIỆM:</strong> Xem trước và thao tác chọn khung tại đây chỉ để minh họa. Tính năng đổi khung Widget đã tích hợp sẵn trong ứng dụng sau khi mua gói.</div>
         <div class="catalog-box">
           <div class="widget-catalog-layout" id="widgetCatalogLayout">
             <aside class="widget-preview-panel" aria-live="polite">
@@ -1812,12 +1918,14 @@
               </div>
               <div class="direct-frames-grid" id="widgetFramesGrid"></div>
             </div>
+            <button type="button" class="studio-demo-action" onclick="showStudioDemo('widget')">✨ Xem mô phỏng Khung Widget</button>
           </div>
         </div>
       </div>
 
       <!-- TAB 2: PHOTOBOOTH (ẢNH THẬT + TÊN KHUNG) -->
       <div id="panelPhotobooth" class="studio-panel">
+        <div class="studio-demo-notice"><strong>📌 MÔ PHỎNG TRẢI NGHIỆM:</strong> Chọn mẫu và xem trước chỉ để minh họa. Photobooth đã được tích hợp sẵn trong ứng dụng sau khi mua gói.</div>
         <div class="catalog-box">
           <aside class="pb-preview-panel" aria-live="polite">
             <div class="pb-preview-image-box" id="pbPreviewImageBox">
@@ -1835,11 +1943,13 @@
             </label>
           </div>
           <div class="direct-frames-grid" id="pbFramesGrid"></div>
+          <button type="button" class="studio-demo-action" onclick="showStudioDemo('photobooth')">✨ Xem mô phỏng Photobooth</button>
         </div>
       </div>
 
       <!-- TAB 3: CAPTION -->
       <div id="panelCaption" class="studio-panel">
+        <div class="studio-demo-notice"><strong>📌 MÔ PHỎNG TRẢI NGHIỆM:</strong> Chỉnh chữ, màu và xem trước chỉ để minh họa. Caption đã được tích hợp sẵn trong ứng dụng sau khi mua gói.</div>
         <div class="caption-studio-card">
           <div class="caption-preview-banner">
             <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:8px;">XEM TRƯỚC THANH CHÚ THÍCH CAPTION</div>
@@ -1875,7 +1985,7 @@
             <button type="button" class="swatch-btn" style="background:#1f1a17;" data-color="Đen Tuyền Tối Giản (#1F1A17)" onclick="selectCapColor(this)">Đen Tối Giản</button>
           </div>
 
-          <button type="button" class="btn-full-red" onclick="submitCaptionOrder()">✅ Xác nhận & Gửi yêu cầu Caption về Sheet</button>
+          <button type="button" class="studio-demo-action" onclick="showStudioDemo('caption')">✨ Xem mô phỏng Caption</button>
         </div>
       </div>
 
@@ -1884,7 +1994,7 @@
         <div style="font-size:13.5px; font-weight:800;">
           Đang chọn: <span id="stickySummaryText" style="color:var(--red-btn);">Chưa chọn khung</span>
         </div>
-        <button type="button" class="btn-neo-red" onclick="quickSubmitCurrentStudioTab()">Gửi đơn ngay</button>
+        <button type="button" class="btn-neo-red" id="studioStickyAction" onclick="quickSubmitCurrentStudioTab()">Xem mô phỏng</button>
       </div>
     </div>
   </section>
@@ -2195,15 +2305,19 @@
       btnEl.classList.add('active');
       document.querySelectorAll('.studio-panel').forEach(p => p.classList.remove('active'));
 
+      const stickyAction = document.getElementById('studioStickyAction');
       if (tab === 'widget') {
         document.getElementById('panelWidget').classList.add('active');
         document.getElementById('stickySummaryText').textContent = studioState.selectedWidget ? ('Khung: ' + studioState.selectedWidget.name) : 'Chưa chọn khung';
+        stickyAction.textContent = 'Xem mô phỏng';
       } else if (tab === 'photobooth') {
         document.getElementById('panelPhotobooth').classList.add('active');
         document.getElementById('stickySummaryText').textContent = studioState.selectedPb ? ('Photobooth: ' + studioState.selectedPb.name) : 'Chưa chọn Photobooth';
+        stickyAction.textContent = 'Mô phỏng Photobooth';
       } else {
         document.getElementById('panelCaption').classList.add('active');
         document.getElementById('stickySummaryText').textContent = 'Caption: ' + studioState.capText;
+        stickyAction.textContent = 'Mô phỏng Caption';
       }
     }
 
@@ -2508,10 +2622,17 @@
       });
     }
 
+    function showStudioDemo(type) {
+      const detail = type === 'widget'
+        ? `Khung Widget: ${studioState.selectedWidget?.name || 'đang xem mẫu'}`
+        : type === 'photobooth'
+          ? `Photobooth: ${studioState.selectedPb?.name || 'đang xem mẫu'}`
+          : `Caption: ${studioState.capText}`;
+      showToast(`✨ ${detail} — đây là mô phỏng; tính năng đã có trong ứng dụng sau khi mua gói.`);
+    }
+
     function quickSubmitCurrentStudioTab() {
-      if (studioState.activeTab === 'widget') submitWidgetOrder();
-      else if (studioState.activeTab === 'photobooth') submitPhotoboothOrder();
-      else submitCaptionOrder();
+      showStudioDemo(studioState.activeTab);
     }
 
     renderWidgetFrames();
@@ -2558,8 +2679,8 @@
       payState.discountAmountNumber = 0;
       payState.platform = platform;
       payState.memberSinceText = amountNumber === 0
-        ? 'Không áp dụng (gói dùng thử miễn phí 24 giờ)'
-        : platform === 'ios' ? 'Cổ điển (2004)' : 'Không áp dụng (Android)';
+        ? 'Không áp dụng (gói dùng thử 1 ngày)'
+        : platform === 'ios' ? 'Cổ điển (2004)' : 'Không áp dụng';
 
       document.getElementById('step1PlanName').textContent = planName;
       document.getElementById('step1PlanPrice').textContent = amountText;
@@ -2685,7 +2806,7 @@
 
     function showFixedOrderForm() {
       const linkDisplay = payState.rawLinkOrId || ('https://locket.cam/' + payState.username);
-      const isFreeTrial = payState.planName === 'Miễn phí 24h (iOS)';
+      const isFreeTrial = payState.planName === 'Dùng thử 1 ngày';
       const orderForm =
 `${isFreeTrial ? 'THÔNG TIN ĐĂNG KÝ DÙNG THỬ LOCKET GOLD' : 'THÔNG TIN NÂNG CẤP LOCKET GOLD'}
 - Link Locket: ${linkDisplay} (@${payState.username})
@@ -2711,7 +2832,7 @@ ${isFreeTrial ? `- Nội dung CK: ${payState.memo}\n- Ghi chú: Yêu cầu Admin
         detail: isFreeTrial
           ? 'Thời hạn dùng thử: 24 giờ'
           : `${payState.memberSinceText}${payState.discountCode ? ` | Mã giảm giá: ${payState.discountCode} (giảm ${payState.discountAmountNumber}đ)` : ''}`,
-        styleInfo: payState.platform.toUpperCase(),
+        styleInfo: payState.platform === 'all' ? 'Tất cả thiết bị' : payState.platform.toUpperCase(),
         extraInfo: payState.amountText,
         memoOrNote: payState.memo,
         // Nguyên văn biểu mẫu khách sao chép/gửi Admin; Apps Script có thể lưu cột này vào Sheet.
@@ -2746,6 +2867,189 @@ ${isFreeTrial ? `- Nội dung CK: ${payState.memo}\n- Ghi chú: Yêu cầu Admin
       try { document.execCommand('copy'); } catch (_) {}
       document.body.removeChild(ta);
     }
+
+    // Hiệu ứng Tết nhẹ, có thể bật/tắt độc lập và không chặn thao tác trên trang.
+    (() => {
+      const canvas = document.getElementById('tetEffectsCanvas');
+      const ctx = canvas.getContext('2d');
+      const fireworksButton = document.getElementById('fireworksToggle');
+      const blossomsButton = document.getElementById('blossomsToggle');
+      const soundButton = document.getElementById('fireworkSoundToggle');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const effects = { fireworks: !reduceMotion, blossoms: !reduceMotion, sound: true };
+      let audioContext = null;
+      let width = 0;
+      let height = 0;
+      let lastFirework = 0;
+      let lastBlossom = 0;
+      let particles = [];
+      let petals = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function syncToggle(button, enabled, label) {
+        button.setAttribute('aria-pressed', String(enabled));
+        button.textContent = `${label}: ${enabled ? 'Bật' : 'Tắt'}`;
+      }
+
+      function playFireworkSound() {
+        if (!effects.sound || !audioContext || audioContext.state !== 'running') return;
+        const now = audioContext.currentTime;
+
+        const boom = audioContext.createOscillator();
+        const boomGain = audioContext.createGain();
+        boom.type = 'sine';
+        boom.frequency.setValueAtTime(105, now);
+        boom.frequency.exponentialRampToValueAtTime(38, now + 0.32);
+        boomGain.gain.setValueAtTime(0.0001, now);
+        boomGain.gain.exponentialRampToValueAtTime(0.22, now + 0.025);
+        boomGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+        boom.connect(boomGain).connect(audioContext.destination);
+        boom.start(now);
+        boom.stop(now + 0.4);
+
+        const buffer = audioContext.createBuffer(1, Math.floor(audioContext.sampleRate * 0.22), audioContext.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        const noise = audioContext.createBufferSource();
+        const filter = audioContext.createBiquadFilter();
+        const noiseGain = audioContext.createGain();
+        noise.buffer = buffer;
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1400, now);
+        filter.frequency.exponentialRampToValueAtTime(180, now + 0.2);
+        noiseGain.gain.setValueAtTime(0.0001, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.11, now + 0.015);
+        noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        noise.connect(filter).connect(noiseGain).connect(audioContext.destination);
+        noise.start(now);
+        noise.stop(now + 0.23);
+      }
+
+      function burst() {
+        const x = width * (0.12 + Math.random() * 0.76);
+        const y = height * (0.08 + Math.random() * 0.45);
+        const hue = Math.floor(Math.random() * 360);
+        const count = 48 + Math.floor(Math.random() * 25);
+        for (let i = 0; i < count; i++) {
+          const angle = Math.PI * 2 * i / count;
+          const speed = 1.1 + Math.random() * 3.1;
+          particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, hue });
+        }
+        playFireworkSound();
+      }
+
+      function drawPetal(petal) {
+        ctx.save();
+        ctx.translate(petal.x, petal.y);
+        ctx.rotate(petal.rotation);
+        ctx.globalAlpha = Math.max(0, petal.life);
+        ctx.fillStyle = petal.color;
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const angle = i * Math.PI * 2 / 5;
+          ctx.ellipse(Math.cos(angle) * 4, Math.sin(angle) * 4, 3, 5, angle, 0, Math.PI * 2);
+        }
+        ctx.fill();
+        ctx.fillStyle = '#ffd34e';
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animate(now) {
+        ctx.clearRect(0, 0, width, height);
+
+        if (effects.fireworks) {
+          if (now - lastFirework > 2200) {
+            const bursts = 2 + Math.floor(Math.random() * 2);
+            for (let i = 0; i < bursts; i++) burst();
+            lastFirework = now;
+          }
+          particles = particles.filter(p => p.life > 0.03);
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.025;
+            p.vx *= 0.99;
+            p.life -= 0.012;
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.fillStyle = `hsl(${p.hue} 100% 62%)`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.globalAlpha = 1;
+        } else {
+          particles = [];
+        }
+
+        if (effects.blossoms) {
+          if (now - lastBlossom > 115) {
+            petals.push({
+              x: Math.random() * width, y: -12,
+              vx: Math.random() * 1.2 - 0.6, vy: 0.8 + Math.random() * 1.3,
+              rotation: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.04,
+              life: 0.8 + Math.random() * 0.2,
+              color: Math.random() > 0.5 ? '#ff8faa' : '#ffd0df'
+            });
+            lastBlossom = now;
+          }
+          petals = petals.filter(p => p.y < height + 20 && p.life > 0);
+          petals.forEach(p => {
+            p.x += p.vx + Math.sin((p.y + now * 0.02) / 35) * 0.45;
+            p.y += p.vy;
+            p.rotation += p.spin;
+            drawPetal(p);
+          });
+        } else {
+          petals = [];
+        }
+        requestAnimationFrame(animate);
+      }
+
+      function unlockAudio() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          effects.sound = false;
+          syncToggle(soundButton, false, '🔊 Âm thanh');
+          showToast('Trình duyệt này chưa hỗ trợ âm thanh pháo hoa.');
+          return false;
+        }
+        if (!audioContext) audioContext = new AudioContextClass();
+        if (audioContext.state === 'suspended') audioContext.resume();
+        return true;
+      }
+
+      fireworksButton.addEventListener('click', () => {
+        effects.fireworks = !effects.fireworks;
+        if (effects.fireworks && effects.sound) unlockAudio();
+        syncToggle(fireworksButton, effects.fireworks, '🎆 Pháo hoa');
+      });
+      blossomsButton.addEventListener('click', () => {
+        effects.blossoms = !effects.blossoms;
+        syncToggle(blossomsButton, effects.blossoms, '🌸 Hoa rơi');
+      });
+      soundButton.addEventListener('click', () => {
+        effects.sound = !effects.sound;
+        if (effects.sound && !unlockAudio()) return;
+        syncToggle(soundButton, effects.sound, '🔊 Âm thanh');
+      });
+      syncToggle(fireworksButton, effects.fireworks, '🎆 Pháo hoa');
+      syncToggle(blossomsButton, effects.blossoms, '🌸 Hoa rơi');
+      syncToggle(soundButton, effects.sound, '🔊 Âm thanh');
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      requestAnimationFrame(animate);
+    })();
   </script>
 </body>
 </html>
