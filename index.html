@@ -330,7 +330,7 @@
 
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
       text-align: left;
     }
@@ -1045,6 +1045,20 @@
     }
 
     .guide-intro { font-size: 12px; margin-bottom: 14px; }
+    .guide-platform-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+    .guide-platform-btn {
+      background: #fffdf9;
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 3px 3px 0 var(--border-ink);
+      padding: 12px 10px;
+      font: 900 15px 'Be Vietnam Pro', sans-serif;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    .guide-platform-btn[aria-pressed="true"] { background: var(--red-primary); color: #fff; }
+    .guide-platform-panel[hidden] { display: none; }
+    .guide-android-panel { padding: 16px; background: #fffdf9; border: 2.5px solid var(--border-ink); box-shadow: 4px 4px 0 var(--border-ink); }
+    .guide-android-panel p { font-size: 13px; margin-bottom: 12px; }
     .guide-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
     .guide-badge {
       background: #fffdf9;
@@ -1505,7 +1519,7 @@
       <a href="https://www.facebook.com/profile.php?id=61560326102211" target="_blank" rel="noopener noreferrer">Hỗ trợ Facebook</a>
     </div>
     <button type="button" class="support-bubble" id="supportBubble" aria-label="Mở hỗ trợ khách hàng" aria-expanded="false" aria-controls="supportMenu" onclick="toggleSupportMenu(event)">
-      <span class="support-bubble-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <span class="support-bubble-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0M3 12v-1a9 9 0 0 1 18 0v1M3 12a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2zm18 0a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2z"/></svg></span>
       <span class="support-bubble-label">CSKH</span>
     </button>
   </div>
@@ -1660,60 +1674,6 @@
       <h2 class="section-title">Chọn gói, nâng cấp ngay</h2>
 
       <div class="pricing-grid" id="pricingGrid">
-        <!-- Gói Android -->
-        <div class="plan-card featured" data-platform="android">
-          <span class="ribbon-tag">🤖 Android · Phổ biến nhất</span>
-          <div>
-            <div class="card-header">
-              <div class="card-icon" aria-label="Locket Gold"><img src="https://tse2.mm.bing.net/th/id/OIP.Z0I2AzsU0wyGh0_NcM8tdgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Locket Gold" /></div>
-              <div><h3>Android Vĩnh Viễn</h3><p>Gói Locket Gold trọn đời cho Android</p></div>
-            </div>
-            <div class="price-box">
-              <div class="price-main">15.000đ</div>
-              <div class="price-sub">
-                <span class="old-price">30.000đ</span>
-                <span class="discount-pill">-50%</span>
-                <span>Tiết kiệm 15.000đ</span>
-              </div>
-            </div>
-            <ul class="feature-list">
-              <li><span class="check-box">✓</span><span>Quay video 3s</span></li>
-              <li><span class="check-box">✓</span><span>Up ảnh, video từ bộ sưu tập</span></li>
-              <li><span class="check-box">✓</span><span>Khung widget tự chọn</span></li>
-              <li><span class="check-box">✓</span><span>Theme tự chọn</span></li>
-              <li><span class="check-box">✓</span><span>Icon app tự chọn</span></li>
-            </ul>
-          </div>
-          <button class="btn-upgrade" onclick="openModalFlow('Gói Android', 15000, '15.000đ', 'android')">Nâng cấp ngay</button>
-        </div>
-
-        <!-- Gói iOS miễn phí 24 giờ -->
-        <div class="plan-card" data-platform="ios">
-          <span class="ribbon-tag green">🎁 Dùng thử · 1 ngày</span>
-          <div>
-            <div class="card-header">
-              <div class="card-icon" aria-label="Locket Gold"><img src="https://tse2.mm.bing.net/th/id/OIP.Z0I2AzsU0wyGh0_NcM8tdgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Locket Gold" /></div>
-              <div><h3>Dùng thử 1 ngày</h3><p>Trải nghiệm Locket Gold trên mọi thiết bị</p></div>
-            </div>
-            <div class="price-box">
-              <div class="price-main">0đ</div>
-              <div class="price-sub"><span>Không mất phí · Thời hạn 24 giờ</span></div>
-            </div>
-            <ul class="feature-list">
-              <li><span class="check-box">✓</span><span>Quay video 30s</span></li>
-              <li><span class="check-box">✓</span><span>Up ảnh, video từ bộ sưu tập</span></li>
-              <li><span class="check-box">✓</span><span>Khung widget tự chọn</span></li>
-              <li><span class="check-box">✓</span><span>Theme tự chọn</span></li>
-              <li><span class="check-box">✓</span><span>Icon app tự chọn</span></li>
-              <li><span class="check-box">✓</span><span>Đăng chế độ riêng tư</span></li>
-              <li><span class="check-box">✓</span><span>Quay video có âm thanh gốc</span></li>
-              <li><span class="check-box">✓</span><span>Huy hiệu Gold</span></li>
-              <li><span class="check-box">✓</span><span>Chỉnh màu</span></li>
-            </ul>
-          </div>
-          <button class="btn-upgrade" onclick="openModalFlow('Dùng thử 1 ngày', 0, 'Miễn phí', 'all')">Đăng ký miễn phí</button>
-        </div>
-
         <!-- Gói iOS 1 Năm -->
         <div class="plan-card featured" data-platform="ios">
           <span class="ribbon-tag">✨ Locket Gold · 1 năm</span>
@@ -1750,6 +1710,33 @@
             </div>
           </div>
           <button class="btn-upgrade" onclick="openModalFlow('Locket Gold 1 Năm', 39000, '39.000đ', 'all')">Nâng cấp ngay</button>
+        </div>
+
+        <!-- Gói Android -->
+        <div class="plan-card featured" data-platform="android">
+          <span class="ribbon-tag">🤖 Android · Phổ biến nhất</span>
+          <div>
+            <div class="card-header">
+              <div class="card-icon" aria-label="Locket Gold"><img src="https://tse2.mm.bing.net/th/id/OIP.Z0I2AzsU0wyGh0_NcM8tdgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Locket Gold" /></div>
+              <div><h3>Android Vĩnh Viễn</h3><p>Gói Locket Gold trọn đời cho Android</p></div>
+            </div>
+            <div class="price-box">
+              <div class="price-main">15.000đ</div>
+              <div class="price-sub">
+                <span class="old-price">30.000đ</span>
+                <span class="discount-pill">-50%</span>
+                <span>Tiết kiệm 15.000đ</span>
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li><span class="check-box">✓</span><span>Quay video 3s</span></li>
+              <li><span class="check-box">✓</span><span>Up ảnh, video từ bộ sưu tập</span></li>
+              <li><span class="check-box">✓</span><span>Khung widget tự chọn</span></li>
+              <li><span class="check-box">✓</span><span>Theme tự chọn</span></li>
+              <li><span class="check-box">✓</span><span>Icon app tự chọn</span></li>
+            </ul>
+          </div>
+          <button class="btn-upgrade" onclick="openModalFlow('Gói Android', 15000, '15.000đ', 'android')">Nâng cấp ngay</button>
         </div>
 
         <!-- Gói iOS Vĩnh viễn -->
@@ -1802,6 +1789,19 @@
   <!-- HƯỚNG DẪN CÀI ĐẶT DNS LOCKET GOLD -->
   <main id="viewGuide" class="page-view">
     <section class="guide-wrap">
+      <div class="guide-kicker">📱 HƯỚNG DẪN LOCKET GOLD</div>
+      <h1>Chọn thiết bị của bạn</h1>
+      <p class="guide-intro">Chọn Android hoặc iOS để xem hướng dẫn phù hợp.</p>
+      <div class="guide-platform-buttons" role="group" aria-label="Chọn hệ điều hành">
+        <button type="button" class="guide-platform-btn" id="guideAndroidBtn" aria-pressed="false" onclick="showGuidePlatform('android')">🤖 Android</button>
+        <button type="button" class="guide-platform-btn" id="guideIosBtn" aria-pressed="false" onclick="showGuidePlatform('ios')">🍏 iOS</button>
+      </div>
+      <section class="guide-platform-panel guide-android-panel" id="guideAndroidPanel" hidden>
+        <h2 class="guide-video-title">🎬 Hướng dẫn Locket Gold trên Android</h2>
+        <p>Xem video hướng dẫn cài đặt dành cho thiết bị Android.</p>
+        <a class="guide-video-link" href="https://vt.tiktok.com/ZStNaJwvg/" target="_blank" rel="noopener noreferrer">▶ Xem video hướng dẫn Android ↗</a>
+      </section>
+      <section class="guide-platform-panel" id="guideIosPanel" hidden>
       <div class="guide-kicker">💚 Dành riêng cho iPhone</div>
       <h1>Hướng dẫn cài đặt DNS</h1>
       <p class="guide-intro">Làm lần lượt 4 bước dưới đây trên chính chiếc iPhone dùng Locket.</p>
@@ -1817,8 +1817,6 @@
         Đảm bảo bạn đã kích hoạt Locket Gold thành công cho đúng user trên iPhone bằng Safari.
       </div>
 
-      <h2 class="guide-video-title">🎬 Xem video hướng dẫn</h2>
-      <a class="guide-video-link" href="#" id="guideVideoButton" onclick="openGuideVideo(event)">▶ Xem video: Video hướng dẫn cài đặt DNS Locket Gold ↗</a>
 
       <article class="guide-step">
         <div class="guide-step-number">1</div>
@@ -1849,6 +1847,7 @@
           <div class="guide-tip">💡 Chỉ tải lại app sau khi đã cài cấu hình DNS mới.</div>
         </div>
       </article>
+      </section>
     </section>
   </main>
 
@@ -2233,13 +2232,12 @@
       }
     }
 
-    function openGuideVideo(event) {
-      event.preventDefault();
-      if (!GUIDE_VIDEO_URL || GUIDE_VIDEO_URL.includes('DAN_LINK_')) {
-        showToast('Chưa Có Sẵn Videp.');
-        return;
-      }
-      window.open(GUIDE_VIDEO_URL, '_blank', 'noopener');
+    function showGuidePlatform(platform) {
+      const isAndroid = platform === 'android';
+      document.getElementById('guideAndroidPanel').hidden = !isAndroid;
+      document.getElementById('guideIosPanel').hidden = isAndroid;
+      document.getElementById('guideAndroidBtn').setAttribute('aria-pressed', String(isAndroid));
+      document.getElementById('guideIosBtn').setAttribute('aria-pressed', String(!isAndroid));
     }
 
     // =========================================================================
